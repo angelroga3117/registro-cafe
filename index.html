@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Registre su marca de café dominicano y publíquela gratis en Café Dominicano de REPROCA. Los compradores le escriben directo a su WhatsApp.">
+<meta property="og:title" content="Registre su café · Café Dominicano">
+<meta property="og:description" content="Productores y tostadores: publique su marca gratis. Los compradores le escriben directo a su WhatsApp.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#173f2a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='10' ry='14' fill='%23b3261e'/%3E%3Cpath d='M16 3c-4 6 4 20 0 26' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Registro Café Dominicano</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: banda verde de montaña como hero, luego formulario por pasos a una columna con ficha en vivo a la derecha en pantallas anchas */
+:root{
+  --bg:#f3f5f1; --surface:#ffffff; --sunk:#e8ece5; --fg:#1b241d; --muted:#5b665d; --line:#d3d9d0;
+  --leaf:#1f5a3a; --leaf-ink:#ffffff; --cherry:#b3261e; --cherry-soft:#f7e3e0; --gold:#9a6b12; --ok:#2e7d4f; --focus:#2f7dd1;
+  --hero:#173f2a; --hero-fg:#eef4ee; --hero-muted:#b6cbbb;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121713; --surface:#1a211c; --sunk:#222b24; --fg:#e6ece6; --muted:#9aa89d; --line:#2f3a32;
+  --leaf:#5fbf86; --leaf-ink:#0d1a11; --cherry:#ff8a80; --cherry-soft:#3a1f1d; --gold:#e0b25a; --ok:#6fd39a; --focus:#7db7ff;
+  --hero:#0f2a1b; --hero-fg:#eef4ee; --hero-muted:#a5bfac; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#121713; --surface:#1a211c; --sunk:#222b24; --fg:#e6ece6; --muted:#9aa89d; --line:#2f3a32;
+  --leaf:#5fbf86; --leaf-ink:#0d1a11; --cherry:#ff8a80; --cherry-soft:#3a1f1d; --gold:#e0b25a; --ok:#6fd39a; --focus:#7db7ff;
+  --hero:#0f2a1b; --hero-fg:#eef4ee; --hero-muted:#a5bfac; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-body)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.1;margin:0}
+a{color:var(--leaf)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* Hero */
+.hero{background:var(--hero);color:var(--hero-fg);margin-top:calc(-1 * env(safe-area-inset-top, 0px));padding-top:calc(env(safe-area-inset-top, 0px) + 1.25rem);padding-bottom:2.5rem;position:relative;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.hero .wrap{position:relative}
+.brandbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--hero-muted);letter-spacing:.06em;text-transform:uppercase}
+.brandbar b{color:var(--hero-fg);font-family:var(--f-display);letter-spacing:.02em;text-transform:none;font-size:1.1rem}
+.hero-grid{display:grid;gap:28px;margin-top:2.2rem;align-items:end}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.25fr 1fr}}
+.hero h1{font-size:clamp(2.3rem,7vw,4.2rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:#f2b8a8}
+.hero p.lead{font-size:1.1rem;color:var(--hero-muted);max-width:52ch;margin:1rem 0 1.4rem}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.facts li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
+.facts li::before{content:"";flex:0 0 8px;height:8px;margin-top:.5em;border-radius:50%;background:#e0705f}
+.cta{display:inline-flex;align-items:center;gap:8px;background:#f2b8a8;color:#2a0f0a;font-weight:600;border:0;border-radius:999px;padding:14px 22px;font-size:1rem;margin-top:1.5rem;cursor:pointer;text-decoration:none;font-family:var(--f-body)}
+.cta:hover{background:#f6cabd}
+.altimeter{border-left:2px solid rgba(255,255,255,.25);padding-left:16px;font-family:var(--f-mono);font-size:.8rem;color:var(--hero-muted);display:grid;gap:6px}
+.altimeter div{display:flex;justify-content:space-between;gap:14px}
+.altimeter span:last-child{color:var(--hero-fg)}
+
+/* Main */
+main{padding-block:2rem 4rem}
+.layout{display:grid;gap:28px}
+.layout>*{min-width:0}
+@media(min-width:960px){.layout{grid-template-columns:minmax(0,1fr) 340px}.aside{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 16px);align-self:start}}
+.stepper{display:flex;gap:6px;margin-bottom:18px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.stepper button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 12px;font:500 .82rem var(--f-body);cursor:pointer;white-space:nowrap}
+.stepper button[aria-current="step"]{background:var(--leaf);border-color:var(--leaf);color:var(--leaf-ink)}
+.stepper button.done{color:var(--fg);border-color:var(--leaf)}
+.stepper button:disabled{cursor:default;opacity:.55}
+.progress{height:4px;background:var(--sunk);border-radius:4px;overflow:hidden;margin-bottom:22px}
+.progress i{display:block;height:100%;background:var(--leaf);width:0;transition:width .3s}
+
+form .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 18px}
+@media(min-width:600px){form .step{padding:28px}}
+.step-head{margin-bottom:18px}
+.eyebrow{font:500 .78rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--cherry)}
+.step-head h2{font-size:1.7rem;margin-top:4px}
+.step-head p{color:var(--muted);margin:.5rem 0 0;max-width:62ch}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend,.sub{font:700 1.05rem var(--f-display);margin-bottom:10px;padding:0}
+.grid{display:grid;gap:14px}
+@media(min-width:600px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}}
+.field{display:grid;gap:5px;min-width:0}
+.field label,.qlabel{font-weight:600;font-size:.92rem}
+.req{color:var(--cherry)}
+.pub{font:500 .68rem var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--leaf);border:1px solid currentColor;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px}
+.hint{font-size:.82rem;color:var(--muted)}
+input[type=text],input[type=tel],input[type=email],input[type=number],input[type=url],input[type=date],select,textarea{
+  width:100%;font:16px var(--f-body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-width:0}
+textarea{min-height:150px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{border-color:var(--leaf);outline:2px solid color-mix(in srgb,var(--leaf) 35%,transparent);outline-offset:0}
+.invalid input,.invalid select,.invalid textarea,.invalid .choices{border-color:var(--cherry)}
+.err{color:var(--cherry);font-size:.82rem;display:none}
+.invalid .err{display:block}
+.choices{display:flex;flex-wrap:wrap;gap:8px;border-radius:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-block;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;font-size:.92rem;cursor:pointer}
+.chip input:checked+span{background:var(--leaf);color:var(--leaf-ink);border-color:var(--leaf)}
+.chip input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.roles{display:grid;gap:10px}
+@media(min-width:600px){.roles{grid-template-columns:repeat(3,1fr)}}
+.role{position:relative}
+.role input{position:absolute;opacity:0}
+.role span{display:block;border:1px solid var(--line);border-radius:var(--r);padding:14px;background:var(--bg);cursor:pointer;height:100%}
+.role span b{display:block;font-family:var(--f-display);font-size:1.05rem}
+.role span small{color:var(--muted)}
+.role input:checked+span{border-color:var(--leaf);box-shadow:inset 0 0 0 2px var(--leaf)}
+.role input:focus-visible+span{outline:3px solid var(--focus)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0}
+.check input{width:20px;height:20px;flex:0 0 20px;margin-top:2px;accent-color:var(--leaf)}
+.note{background:var(--sunk);border-radius:8px;padding:12px 14px;font-size:.9rem}
+.note.warn{background:var(--cherry-soft)}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:12px 20px;font:600 1rem var(--f-body);cursor:pointer}
+.btn.primary{background:var(--leaf);border-color:var(--leaf);color:var(--leaf-ink)}
+.btn.small{padding:7px 12px;font-size:.85rem}
+.btn:disabled{opacity:.5;cursor:default}
+.actions .saved{flex-basis:100%;order:3;text-align:center}
+.counter{font:500 .78rem var(--f-mono);color:var(--muted);text-align:right}
+.mono{font-family:var(--f-mono)}
+.lot{border:1px dashed var(--line);border-radius:var(--r);padding:16px}
+
+/* Map */
+#map{height:320px;border-radius:8px;border:1px solid var(--line);background:var(--sunk)}
+.mapbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pin{width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--cherry);transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+
+/* Ficha */
+.aside h3{font-size:.8rem;font-family:var(--f-mono);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.ficha{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ficha .bag{aspect-ratio:4/3;max-width:100%;background:linear-gradient(160deg,var(--hero),#2c6a47);display:grid;place-items:center;color:var(--hero-fg);position:relative}
+.ficha .bag strong{font:800 1.6rem/1.05 var(--f-display);text-align:center;padding:0 18px;overflow-wrap:anywhere}
+.ficha .sca{position:absolute;top:12px;right:12px;background:#f2b8a8;color:#2a0f0a;font:500 .8rem var(--f-mono);border-radius:999px;padding:4px 10px}
+.ficha .body{padding:16px;display:grid;gap:10px}
+.ficha .origin{font-weight:600}
+.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:.88rem}
+.ficha dt{color:var(--muted)}
+.ficha dd{margin:0;font-family:var(--f-mono);font-size:.84rem;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{background:var(--sunk);border-radius:999px;padding:3px 10px;font-size:.8rem}
+.ficha .wa{background:var(--leaf);color:var(--leaf-ink);text-align:center;border-radius:8px;padding:10px;font-weight:600}
+.ficha .story{font-size:.88rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.empty{color:var(--muted)}
+#outText{width:100%;min-height:240px;font:13px/1.5 var(--f-mono)}
+.saved{font-size:.8rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Leaflet (mínimo necesario, en línea) */
+.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}
+.leaflet-container{overflow:hidden;-webkit-tap-highlight-color:transparent;font:12px var(--f-body)}
+.leaflet-container img{max-width:none!important;max-height:none!important}
+.leaflet-tile,.leaflet-marker-icon{user-select:none;-webkit-user-drag:none}
+.leaflet-tile{visibility:hidden}.leaflet-tile-loaded{visibility:inherit}
+.leaflet-zoom-box{width:0;height:0}
+.leaflet-container.leaflet-touch-zoom{touch-action:pan-x pan-y}
+.leaflet-container.leaflet-touch-drag{touch-action:none}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{touch-action:none}
+.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}
+.leaflet-control{position:relative;z-index:800;pointer-events:auto;float:left;clear:both}
+.leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}
+.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}
+.leaflet-right .leaflet-control{float:right}
+.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:0}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:0}
+.leaflet-zoom-animated{transform-origin:0 0}
+.leaflet-zoom-anim .leaflet-zoom-animated{transition:transform .25s cubic-bezier(0,0,.25,1)}
+.leaflet-zoom-anim .leaflet-tile,.leaflet-pan-anim .leaflet-tile{transition:none}
+.leaflet-zoom-hide{visibility:hidden}
+.leaflet-grab{cursor:grab}.leaflet-dragging .leaflet-grab{cursor:grabbing}
+.leaflet-interactive{cursor:pointer}
+.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.4);border-radius:6px;overflow:hidden}
+.leaflet-bar a{display:block;width:34px;height:34px;line-height:34px;text-align:center;background:#fff;color:#222;text-decoration:none;font:700 18px/34px var(--f-mono);border-bottom:1px solid #ccc}
+.leaflet-bar a:last-child{border-bottom:0}
+.leaflet-control-attribution{background:rgba(255,255,255,.85);color:#333;padding:0 6px;font-size:11px}
+.leaflet-control-attribution a{color:#1f5a3a}
+.leaflet-div-icon{background:transparent;border:0}
+</style>
+
+<header class="hero">
+  <canvas id="contours" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="brandbar"><b>Café Dominicano</b><span>Registro de marcas · REPROCA</span></div>
+    <div class="hero-grid">
+      <div>
+        <h1>Que los compradores encuentren <em>su café</em>, finca por finca.</h1>
+        <p class="lead">Registre su marca y la publicamos en la página de Café Dominicano. Los compradores le escriben directo a su WhatsApp, sin intermediarios.</p>
+        <ul class="facts">
+          <li>Un formulario por cada marca. Toma unos 10 minutos.</li>
+          <li>Si no sabe un dato, déjelo en blanco. Se publica tal como usted lo escriba.</li>
+          <li>No pedimos precios, cédula ni cuentas bancarias.</li>
+        </ul>
+        <a class="cta" href="#registro" id="startBtn">Registrar mi marca <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="altimeter" aria-label="Ejemplo de datos de una ficha">
+        <div><span>Rancho Arriba, Ocoa</span><span>1,200 msnm</span></div>
+        <div><span>Proceso</span><span>Lavado</span></div>
+        <div><span>Variedad</span><span>Caturra · Típica</span></div>
+        <div><span>Puntaje SCA</span><span>84.5</span></div>
+        <div><span>Coordenadas</span><span>18.71, -70.45</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="registro">
+  <div class="wrap layout">
+    <div>
+      <nav class="stepper" id="stepper" aria-label="Pasos del formulario"></nav>
+      <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+      <form id="form" novalidate>
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="_web">No llene este campo</label><input type="text" id="_web" tabindex="-1" autocomplete="off"></div>
+        <!-- PASO 1 -->
+        <section class="step" data-title="Perfil">
+          <div class="step-head"><div class="eyebrow">Paso 1 de 7</div><h2>¿Quién registra esta marca?</h2>
+            <p>Esto decide qué preguntas le hacemos después. Lo marcado con <span class="req">*</span> es obligatorio.</p></div>
+          <fieldset>
+            <legend>Soy <span class="req">*</span></legend>
+            <div class="roles field" data-group="rol">
+              <label class="role"><input type="radio" name="rol" id="rol_prod" value="Productor de café" required><span><b>Productor</b><small>Siembro y cosecho café</small></span></label>
+              <label class="role"><input type="radio" name="rol" id="rol_tost" value="Tostador pequeño o mediano"><span><b>Tostador</b><small>Tuesto y vendo mi marca</small></span></label>
+              <label class="role"><input type="radio" name="rol" id="rol_ambos" value="Productor y tostador"><span><b>Productor y tostador</b><small>Del cafetal a la bolsa</small></span></label>
+              <div class="err">Elija una opción.</div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>¿Cómo vende esta marca? <span class="req">*</span></legend>
+            <div class="choices field" data-group="venta">
+              <label class="chip"><input type="radio" name="venta" id="venta_t" value="Café tostado" required><span>Tostado</span></label>
+              <label class="chip"><input type="radio" name="venta" id="venta_v" value="Sin tostar (pergamino, oro o verde)"><span>Sin tostar</span></label>
+              <label class="chip"><input type="radio" name="venta" id="venta_a" value="Tostado y sin tostar"><span>Las dos</span></label>
+              <div class="err">Elija una opción.</div>
+            </div>
+            <p class="hint">“Sin tostar” es para marcas que venden café en pergamino, oro o verde y no tienen bolsa de café tostado.</p>
+          </fieldset>
+          <div class="grid g2">
+            <div class="field"><label for="fecha">Fecha</label><input type="date" id="fecha" name="fecha"><span class="hint">Se llena sola con la fecha de hoy.</span></div>
+          </div>
+        </section>
+
+        <!-- PASO 2 -->
+        <section class="step" data-title="Contacto" hidden>
+          <div class="step-head"><div class="eyebrow">Paso 2 de 7</div><h2>Datos de contacto</h2>
+            <p>Solo se publican los datos con la etiqueta <span class="pub">se publica</span>. Los demás son para que REPROCA le contacte.</p></div>
+          <div class="grid g2">
+            <div class="field"><label for="nombre">Nombre y apellido <span class="req">*</span><span class="pub">se publica</span></label><input type="text" id="nombre" autocomplete="name" required><div class="err">Escriba su nombre y apellido.</div></div>
+            <div class="field"><label for="empresa">Empresa, finca o asociación</label><input type="text" id="empresa" autocomplete="organization"></div>
+            <div class="field"><label for="whatsapp">WhatsApp para ventas <span class="req">*</span><span class="pub">se publica</span></label><input type="tel" id="whatsapp" inputmode="tel" placeholder="809-555-0123" required pattern="[\d\s\-\(\)\+]{10,}"><div class="err">Escriba un número de 10 dígitos, por ejemplo 809-555-0123.</div></div>
+            <div class="field"><label for="telefono">Teléfono para REPROCA, si es otro</label><input type="tel" id="telefono" inputmode="tel"></div>
+            <div class="field"><label for="correo">Correo electrónico</label><input type="email" id="correo" autocomplete="email"><div class="err">Revise el correo, parece incompleto.</div></div>
+            <div class="field"><label for="redes">Instagram, Facebook o página web <span class="pub">se publica</span></label><input type="text" id="redes" placeholder="@cafelamontana"></div>
+          </div>
+          <fieldset style="margin-top:18px">
+            <legend>¿Es miembro de REPROCA?</legend>
+            <div class="choices">
+              <label class="chip"><input type="radio" name="miembro" id="miembro_si" value="Sí"><span>Sí</span></label>
+              <label class="chip"><input type="radio" name="miembro" id="miembro_no" value="No"><span>No</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Dónde está</legend>
+            <div class="grid g2">
+              <div class="field"><label for="provincia">Provincia <span class="req">*</span></label><select id="provincia" required><option value="">Elija la provincia</option></select><div class="err">Elija la provincia.</div></div>
+              <div class="field"><label for="municipio">Municipio <span class="req">*</span></label><select id="municipio" required disabled><option value="">Primero elija la provincia</option></select><div class="err">Elija el municipio.</div></div>
+              <div class="field"><label for="distrito">Distrito municipal</label><input type="text" id="distrito" placeholder="Si aplica"></div>
+              <div class="field"><label for="seccion">Sección</label><input type="text" id="seccion"></div>
+              <div class="field"><label for="paraje">Paraje o comunidad <span class="req">*</span></label><input type="text" id="paraje" required><div class="err">Escriba el paraje o la comunidad.</div></div>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- PASO 3 -->
+        <section class="step" data-title="La marca" hidden>
+          <div class="step-head"><div class="eyebrow">Paso 3 de 7</div><h2>La marca y el café</h2>
+            <p>Esto sale en la tarjeta y en la ficha de su marca. Escriba los datos del café principal de esta marca.</p></div>
+          <div class="grid g2">
+            <div class="field" style="grid-column:1/-1"><label for="marca">Nombre de la marca, como está en la bolsa <span class="req">*</span></label><input type="text" id="marca" placeholder="Café La Montaña" required><div class="err">Escriba el nombre de la marca.</div></div>
+            <div class="field"><label for="region">Región o zona de origen del café <span class="req">*</span></label><input type="text" id="region" list="regiones" placeholder="Rancho Arriba, Ocoa" required><datalist id="regiones"></datalist><div class="err">Escriba la región o zona de origen.</div></div>
+            <div class="field"><label for="do">Denominación de origen</label><select id="do"><option value="">Elija una</option><option>Café de Valdesia</option><option>Ninguna</option><option>No sé</option><option>Otra</option></select></div>
+            <div class="field"><label for="altitud">Altitud de la finca, en msnm <span class="req" id="altReq">*</span></label><input type="number" id="altitud" inputmode="numeric" min="0" max="3100" step="1" placeholder="1200"><span class="hint" id="altHint">Metros sobre el nivel del mar.</span><div class="err">Escriba la altitud en metros, entre 0 y 3,100.</div></div>
+            <div class="field"><label for="cosecha">Cosecha del café principal</label><select id="cosecha"><option value="">Elija la cosecha</option><option>2025-2026</option><option>2024-2025</option><option>2023-2024</option></select></div>
+            <div class="field"><label for="proceso">Proceso <span class="req">*</span></label><select id="proceso" required><option value="">Elija el proceso</option><option>Lavado</option><option>Honey</option><option>Natural</option><option>Anaeróbico</option><option>Mezcla de procesos</option><option>Otro</option></select><div class="err">Elija el proceso.</div></div>
+            <div class="field"><label for="variedad">Variedad</label><input type="text" id="variedad" list="variedades" placeholder="Caturra, Típica"><datalist id="variedades"><option>Típica</option><option>Caturra</option><option>Catuaí</option><option>Bourbon</option><option>Pacas</option><option>Catimor</option><option>Lempira</option><option>Geisha</option><option>Mezcla de variedades</option></datalist></div>
+          </div>
+          <div class="grid g2" id="tostadoFields" style="margin-top:14px">
+            <div class="field"><label for="tueste">Nivel de tueste</label><select id="tueste"><option value="">Elija uno</option><option>Claro</option><option>Medio</option><option>Medio oscuro</option><option>Oscuro</option></select></div>
+            <div class="field"><span class="qlabel">Presentación</span>
+              <div class="choices"><label class="chip"><input type="checkbox" name="presentacion" id="pres_g" value="Grano"><span>Grano</span></label><label class="chip"><input type="checkbox" name="presentacion" id="pres_m" value="Molido"><span>Molido</span></label><label class="chip"><input type="checkbox" name="presentacion" id="pres_c" value="Cápsulas"><span>Cápsulas</span></label></div></div>
+            <div class="field"><label for="tamanos">Tamaños que vende</label><input type="text" id="tamanos" placeholder="12 oz y 1 lb"></div>
+            <div class="field"><label for="registro_san">Registro sanitario</label><input type="text" id="registro_san" placeholder="Número que aparece en la bolsa"></div>
+          </div>
+          <fieldset style="margin-top:18px">
+            <legend>Notas de cata (hasta tres sabores)</legend>
+            <div class="grid g3">
+              <div class="field"><label for="nota1" class="hint">Sabor 1</label><input type="text" id="nota1" placeholder="Chocolate"></div>
+              <div class="field"><label for="nota2" class="hint">Sabor 2</label><input type="text" id="nota2" placeholder="Caramelo"></div>
+              <div class="field"><label for="nota3" class="hint">Sabor 3</label><input type="text" id="nota3" placeholder="Cítrico"></div>
+            </div>
+          </fieldset>
+          <div class="grid g2">
+            <div class="field"><label for="sca">Puntaje SCA</label><input type="number" id="sca" inputmode="decimal" min="60" max="100" step="0.25" placeholder="84.5"><div class="err">El puntaje SCA va de 60 a 100.</div></div>
+            <div class="field"><label for="sca_quien">Quién dio el puntaje y cuándo</label><input type="text" id="sca_quien" placeholder="Nombre del catador y fecha"></div>
+            <div class="field"><label for="certs">Certificaciones vigentes</label><input type="text" id="certs" placeholder="Orgánico, Comercio Justo"></div>
+            <div class="field"><label for="entrega">Dónde entrega o envía</label><input type="text" id="entrega" placeholder="Todo el país"></div>
+          </div>
+          <p class="note" style="margin-top:16px">El puntaje SCA y las certificaciones solo se publican si envía el comprobante por WhatsApp.</p>
+        </section>
+
+        <!-- PASO 4 -->
+        <section class="step" data-title="Finca y tostaduría" hidden>
+          <div class="step-head"><div class="eyebrow">Paso 4 de 7</div><h2 id="s4title">La finca o la tostaduría</h2>
+            <p>Llene la parte que le corresponde. Si es productor y tostador, llene las dos.</p></div>
+          <fieldset id="fincaSet">
+            <legend>La finca</legend>
+            <div class="grid g2">
+              <div class="field"><label for="finca">Nombre de la finca <span class="req">*</span></label><input type="text" id="finca"><div class="err">Escriba el nombre de la finca.</div></div>
+              <div class="field"><label for="tareas">Tamaño sembrado de café, en tareas</label><input type="number" id="tareas" inputmode="decimal" min="0" step="any"></div>
+              <div class="field"><label for="anios">Años cultivando café</label><input type="number" id="anios" inputmode="numeric" min="0" max="150"></div>
+              <div class="field"><label for="sombra">Tipo de sombra y otros cultivos</label><input type="text" id="sombra" placeholder="Guama, guineo, aguacate"></div>
+              <div class="field"><label for="personas">Personas o familias que trabajan en la finca</label><input type="text" id="personas"></div>
+              <div class="field"><span class="qlabel">¿Recibe visitas?</span><div class="choices"><label class="chip"><input type="radio" name="visitas" id="vis_si" value="Sí"><span>Sí</span></label><label class="chip"><input type="radio" name="visitas" id="vis_no" value="No"><span>No</span></label></div></div>
+            </div>
+            <div class="field" style="margin-top:14px"><span class="qlabel">Meses de cosecha</span>
+              <div class="choices" id="meses"></div></div>
+          </fieldset>
+          <fieldset id="tostSet">
+            <legend>La tostaduría</legend>
+            <div class="grid g2">
+              <div class="field"><label for="tostaduria">Nombre de la tostaduría <span class="req">*</span></label><input type="text" id="tostaduria"><div class="err">Escriba el nombre de la tostaduría.</div></div>
+              <div class="field"><label for="tost_dir">Dirección o comunidad <span class="req">*</span></label><input type="text" id="tost_dir"><div class="err">Escriba dónde está la tostaduría.</div></div>
+              <div class="field"><label for="tost_anio">Año en que comenzó</label><input type="number" id="tost_anio" inputmode="numeric" min="1900" max="2030"></div>
+              <div class="field"><label for="capacidad">Capacidad de tueste, en libras al mes</label><input type="number" id="capacidad" inputmode="numeric" min="0"></div>
+              <div class="field" style="grid-column:1/-1"><label for="compra">De qué fincas o productores compra el café <span class="req">*</span></label><input type="text" id="compra"><div class="err">Cuéntenos de quién compra el café.</div></div>
+              <div class="field"><span class="qlabel">¿Tuesta para otras marcas?</span><div class="choices"><label class="chip"><input type="radio" name="maquila" id="maq_si" value="Sí"><span>Sí</span></label><label class="chip"><input type="radio" name="maquila" id="maq_no" value="No"><span>No</span></label></div></div>
+              <div class="field"><label for="cafeteria">¿Tiene cafetería o punto de venta? ¿Dónde?</label><input type="text" id="cafeteria"></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend id="mapLegend">Ubicación en el mapa</legend>
+            <p class="hint" style="margin:0 0 10px">Toque el mapa para poner el pin, o escriba las coordenadas. También puede pegar un enlace de Google Maps.</p>
+            <div id="map" role="application" aria-label="Mapa para marcar la ubicación"></div>
+            <p class="note warn" id="mapFail" hidden>El mapa no carga en esta vista. Escriba las coordenadas o pegue el enlace de Google Maps de su finca.</p>
+            <div class="grid g2" style="margin-top:12px">
+              <div class="field"><label for="lat">Latitud</label><input type="text" id="lat" class="mono" inputmode="decimal" placeholder="18.7123"><div class="err">La latitud de RD va de 17.4 a 20.0.</div></div>
+              <div class="field"><label for="lng">Longitud</label><input type="text" id="lng" class="mono" inputmode="decimal" placeholder="-70.4512"><div class="err">La longitud de RD va de -72.1 a -68.2.</div></div>
+              <div class="field" style="grid-column:1/-1"><label for="gmaps">Enlace de Google Maps</label><input type="url" id="gmaps" placeholder="https://www.google.com/maps/@18.71,-70.45,15z"><span class="hint" id="gmapsHint">Si el enlace trae las coordenadas, las llenamos solas.</span></div>
+            </div>
+            <div class="mapbar" style="margin-top:10px">
+              <button type="button" class="btn small" id="geoBtn">Usar mi ubicación actual</button>
+              <a class="btn small" id="checkMap" href="https://www.google.com/maps" target="_blank" rel="noopener" hidden>Ver en Google Maps</a>
+              <button type="button" class="btn small" id="clearPin" hidden>Quitar el pin</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><label for="historia">Su historia <span class="req">*</span></label></legend>
+            <p class="hint" style="margin:-4px 0 8px">Cuente en 5 a 10 líneas cómo comenzó, quiénes trabajan y qué hace especial a su café. También puede enviarla en una nota de voz por WhatsApp y escribir aquí “la envío por nota de voz”.</p>
+            <div class="field"><textarea id="historia" required maxlength="1500"></textarea><div class="counter"><span id="histCount">0</span> / 1500</div><div class="err">Cuéntenos su historia, o escriba que la envía por nota de voz.</div></div>
+          </fieldset>
+        </section>
+
+        <!-- PASO 5 -->
+        <section class="step" data-title="Fotos y videos" hidden>
+          <div class="step-head"><div class="eyebrow">Paso 5 de 7</div><h2>Fotos y videos</h2>
+            <p>Las fotos se envían por WhatsApp al <b class="mono">849-392-8866</b>, <b>como documento</b> para que no pierdan calidad. Escriba el nombre de la marca en cada envío. Marque lo que ya tiene listo.</p></div>
+          <div id="fotos"></div>
+          <p class="note">Las fotos deben ser suyas o tener permiso de quien las tomó.</p>
+        </section>
+
+        <!-- PASO 6 -->
+        <section class="step" data-title="Café verde" hidden>
+          <div class="step-head"><div class="eyebrow">Paso 6 de 7 · opcional</div><h2>Café por quintal para tostadores</h2>
+            <p>Llénelo solo si vende café verde por quintal. Sale en la sección “Para tostadores”, sin precio.</p></div>
+          <label class="check"><input type="checkbox" id="vendeQuintal"><span>Sí, vendo café verde por quintal</span></label>
+          <div id="lotes" hidden></div>
+          <button type="button" class="btn small" id="addLot" hidden>Agregar un segundo lote</button>
+        </section>
+
+        <!-- PASO 7 -->
+        <section class="step" data-title="Autorizar y enviar" hidden>
+          <div class="step-head"><div class="eyebrow">Paso 7 de 7</div><h2>Autorización y envío</h2>
+            <p>Marque cada punto para que podamos publicar su café. Luego revise la ficha y envíe.</p></div>
+          <fieldset>
+            <label class="check field"><input type="checkbox" id="aut1" required><span>Los datos que envío son verdaderos y puedo demostrar los puntajes y las certificaciones. <span class="req">*</span></span></label>
+            <label class="check field"><input type="checkbox" id="aut2" required><span>Autorizo a REPROCA a publicar estos datos, mis fotos y mis videos en la página y las redes de Café Dominicano. <span class="req">*</span></span></label>
+            <label class="check field"><input type="checkbox" id="aut3" required><span>Tengo permiso de las personas que aparecen en las fotos y los videos y, si hay menores, de sus padres o tutores. <span class="req">*</span></span></label>
+            <label class="check field"><input type="checkbox" id="aut4" required><span>Sé que puedo pedir que corrijan o retiren mi información escribiendo al 849-392-8866. <span class="req">*</span></span></label>
+            <label class="check field"><input type="checkbox" id="aut5"><span>Autorizo a mostrar la ubicación de mi finca o tostaduría en el mapa (opcional).</span></label>
+            <p class="err" id="autErr" style="display:none">Marque los cuatro puntos obligatorios para poder enviar.</p>
+          </fieldset>
+          <div class="grid g2">
+            <div class="field"><label for="firma">Firma: escriba su nombre completo <span class="req">*</span></label><input type="text" id="firma" required><div class="err">Escriba su nombre como firma.</div></div>
+          </div>
+          <div id="sendBox" hidden style="margin-top:22px;display:grid;gap:12px">
+            <h3 class="sub">Su registro está listo</h3>
+            <p class="note" id="sheetStatus" hidden aria-live="polite"></p>
+            <p style="margin:0">Toque <b>Abrir WhatsApp</b> para mandar el registro al <b class="mono">849-392-8866</b>. Si WhatsApp no abre, copie el texto y péguelo en un mensaje a ese número.</p>
+            <div class="mapbar">
+              <a class="btn primary" id="waLink" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+              <button type="button" class="btn" id="copyBtn">Copiar el texto</button>
+              <span class="saved" id="copyMsg" aria-live="polite"></span>
+            </div>
+            <label for="outText" class="hint">Texto del registro</label>
+            <textarea id="outText" readonly></textarea>
+            <p class="note">Después de enviar el texto, mande por el mismo chat las fotos y los videos como documento.</p>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button type="button" class="btn" id="prevBtn">Atrás</button>
+          <span class="saved" id="savedMsg" aria-live="polite"></span>
+          <button type="button" class="btn primary" id="nextBtn">Siguiente</button>
+        </div>
+      </form>
+    </div>
+
+    <aside class="aside" aria-label="Vista previa de la ficha">
+      <h3>Así se verá su ficha</h3>
+      <div class="ficha" id="ficha"></div>
+      <p class="hint" style="margin-top:10px">Se actualiza mientras llena el formulario. El diseño final de la página puede variar.</p>
+    </aside>
+  </div>
+</main>
+
+<footer><div class="wrap">Café Dominicano · REPROCA · Para corregir o retirar su información escriba al <span class="mono">849-392-8866</span>.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+"use strict";
+var WA_NUMBER = "18493928866";
+/* Pegue aquí la URL de la aplicación web de Google Apps Script (termina en /exec). Vacío = solo WhatsApp. */
+var SHEETS_URL = "";
+var STORE = "reproca-registro-v1";
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------- Provincias y municipios ---------- */
+var RD = {
+ "Azua":["Azua de Compostela","Estebanía","Guayabal","Las Charcas","Las Yayas de Viajama","Padre Las Casas","Peralta","Pueblo Viejo","Sabana Yegua","Tábara Arriba"],
+ "Bahoruco":["Neiba","Galván","Los Ríos","Tamayo","Villa Jaragua"],
+ "Barahona":["Santa Cruz de Barahona","Cabral","El Peñón","Enriquillo","Fundación","Jaquimeyes","La Ciénaga","Las Salinas","Paraíso","Polo","Vicente Noble"],
+ "Dajabón":["Dajabón","El Pino","Loma de Cabrera","Partido","Restauración"],
+ "Distrito Nacional":["Santo Domingo de Guzmán"],
+ "Duarte":["San Francisco de Macorís","Arenoso","Castillo","Eugenio María de Hostos","Las Guáranas","Pimentel","Villa Riva"],
+ "El Seibo":["Santa Cruz de El Seibo","Miches"],
+ "Elías Piña":["Comendador","Bánica","El Llano","Hondo Valle","Juan Santiago","Pedro Santana"],
+ "Espaillat":["Moca","Cayetano Germosén","Gaspar Hernández","Jamao al Norte"],
+ "Hato Mayor":["Hato Mayor del Rey","El Valle","Sabana de la Mar"],
+ "Hermanas Mirabal":["Salcedo","Tenares","Villa Tapia"],
+ "Independencia":["Jimaní","Cristóbal","Duvergé","La Descubierta","Mella","Postrer Río"],
+ "La Altagracia":["Salvaleón de Higüey","San Rafael del Yuma"],
+ "La Romana":["La Romana","Guaymate","Villa Hermosa"],
+ "La Vega":["Concepción de La Vega","Constanza","Jarabacoa","Jima Abajo"],
+ "María Trinidad Sánchez":["Nagua","Cabrera","El Factor","Río San Juan"],
+ "Monseñor Nouel":["Bonao","Maimón","Piedra Blanca"],
+ "Monte Cristi":["San Fernando de Monte Cristi","Castañuelas","Guayubín","Las Matas de Santa Cruz","Pepillo Salcedo","Villa Vásquez"],
+ "Monte Plata":["Monte Plata","Bayaguana","Peralvillo","Sabana Grande de Boyá","Yamasá"],
+ "Pedernales":["Pedernales","Oviedo"],
+ "Peravia":["Baní","Nizao"],
+ "Puerto Plata":["San Felipe de Puerto Plata","Altamira","Guananico","Imbert","Los Hidalgos","Luperón","Sosúa","Villa Isabela","Villa Montellano"],
+ "Samaná":["Santa Bárbara de Samaná","Las Terrenas","Sánchez"],
+ "San Cristóbal":["San Cristóbal","Bajos de Haina","Cambita Garabitos","Los Cacaos","Sabana Grande de Palenque","San Gregorio de Nigua","Villa Altagracia","Yaguate"],
+ "San José de Ocoa":["San José de Ocoa","Rancho Arriba","Sabana Larga"],
+ "San Juan":["San Juan de la Maguana","Bohechío","El Cercado","Juan de Herrera","Las Matas de Farfán","Vallejuelo"],
+ "San Pedro de Macorís":["San Pedro de Macorís","Consuelo","Guayacanes","Quisqueya","Ramón Santana","San José de Los Llanos"],
+ "Sánchez Ramírez":["Cotuí","Cevicos","Fantino","La Mata"],
+ "Santiago":["Santiago de los Caballeros","Bisonó","Jánico","Licey al Medio","Puñal","Sabana Iglesia","San José de las Matas","Tamboril","Villa González"],
+ "Santiago Rodríguez":["San Ignacio de Sabaneta","Los Almácigos","Monción"],
+ "Santo Domingo":["Santo Domingo Este","Santo Domingo Norte","Santo Domingo Oeste","Boca Chica","Los Alcarrizos","Pedro Brand","San Antonio de Guerra"],
+ "Valverde":["Mao","Esperanza","Laguna Salada"]
+};
+var REGIONES = ["Barahona","Polo, Barahona","Sierra de Bahoruco","Neyba","Sierra de Neyba","Valdesia","Rancho Arriba, Ocoa","San José de Ocoa","Los Cacaos, San Cristóbal","Padre Las Casas, Azua","Cordillera Central","Jarabacoa","Constanza","Juncalito, Jánico","San José de las Matas","Cordillera Septentrional","Altamira, Puerto Plata","Monción","Restauración","Cibao Altura"];
+var MESES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+var FOTOS = [
+ ["f_bolsa","1 foto de la bolsa","De frente, vertical, con fondo liso y buena luz, sin cortar los bordes.",true],
+ ["f_cafe","3 fotos del café","Preferiblemente verticales, con la bolsa al centro: en la mesa, con una taza o en la finca.",true],
+ ["f_finca","3 a 6 fotos de la finca o la tostaduría","Plantas, cosecha, secado, tueste o paisaje.",false],
+ ["f_equipo","1 foto del productor, tostador o equipo","",false],
+ ["f_video","1 o 2 videos de hasta 1 minuto","Un recorrido o un saludo contando su historia.",false],
+ ["f_logo","Logo de la marca","Si lo tiene como archivo.",false],
+ ["f_comp","Comprobantes del puntaje SCA y las certificaciones","Solo si los escribió en el paso 3.",false]
+];
+var LOTE_FIELDS = [["finca","Nombre de la finca y del lote"],["variedad","Variedad"],["proceso","Proceso"],["calidad","Calidad o puntaje SCA"],["do","Denominación de origen"],["qq","Cantidad disponible, en quintales"],["cosecha","Cosecha (mes y año)"]];
+
+/* build dynamic bits */
+var prov = $("provincia");
+Object.keys(RD).sort(function(a,b){return a.localeCompare(b,"es");}).forEach(function(p){ var o=document.createElement("option"); o.textContent=p; prov.appendChild(o); });
+REGIONES.forEach(function(r){ var o=document.createElement("option"); o.value=r; $("regiones").appendChild(o); });
+MESES.forEach(function(m,i){ var l=document.createElement("label"); l.className="chip"; l.innerHTML='<input type="checkbox" name="meses" id="mes_'+i+'" value="'+m+'"><span>'+m+'</span>'; $("meses").appendChild(l); });
+FOTOS.forEach(function(f){ var l=document.createElement("label"); l.className="check"; l.innerHTML='<input type="checkbox" id="'+f[0]+'" name="fotos" value="'+f[1]+'"><span><b>'+f[1]+(f[3]?' <span class="req">*</span>':'')+'</b>'+(f[2]?'<br><span class="hint">'+f[2]+'</span>':'')+'</span>'; $("fotos").appendChild(l); });
+function loteHTML(n){
+  var h='<div class="lot" id="lote'+n+'" style="margin-top:12px"><h3 class="sub">Lote '+n+'</h3><div class="grid g2">';
+  LOTE_FIELDS.forEach(function(f){ h+='<div class="field"><label for="l'+n+'_'+f[0]+'">'+f[1]+'</label><input type="text" id="l'+n+'_'+f[0]+'"></div>'; });
+  h+='<div class="field"><span class="qlabel">¿Envía muestra?</span><div class="choices"><label class="chip"><input type="radio" name="l'+n+'_muestra" id="l'+n+'_ms" value="Sí"><span>Sí</span></label><label class="chip"><input type="radio" name="l'+n+'_muestra" id="l'+n+'_mn" value="No"><span>No</span></label></div></div></div></div>';
+  return h;
+}
+$("lotes").innerHTML = loteHTML(1) + loteHTML(2);
+$("lote2").hidden = true;
+
+function fillMunicipios(keep){
+  var m=$("municipio"), list=RD[prov.value]||[];
+  m.innerHTML = '<option value="">'+(list.length?'Elija el municipio':'Primero elija la provincia')+'</option>';
+  list.forEach(function(x){ var o=document.createElement("option"); o.textContent=x; m.appendChild(o); });
+  m.disabled = !list.length;
+  if(keep && list.indexOf(keep)>-1) m.value=keep;
+}
+prov.addEventListener("change", function(){ fillMunicipios(); });
+
+/* ---------- Steps ---------- */
+var steps = Array.prototype.slice.call(document.querySelectorAll("form .step"));
+var cur = 0, maxReached = 0;
+var stepper = $("stepper");
+steps.forEach(function(s,i){ var b=document.createElement("button"); b.type="button"; b.textContent=(i+1)+". "+s.dataset.title; b.addEventListener("click",function(){ if(i<=maxReached) go(i); }); stepper.appendChild(b); });
+
+function visible(el){ var h=el.closest("[hidden]"); while(h && h.classList.contains("step")) h=h.parentElement && h.parentElement.closest("[hidden]"); return !h; }
+function role(){ var r=document.querySelector('input[name=rol]:checked'); return r? r.id : ""; }
+function venta(){ var r=document.querySelector('input[name=venta]:checked'); return r? r.id : ""; }
+
+function applyRules(){
+  var r=role(), prod = r==="rol_prod"||r==="rol_ambos", tost = r==="rol_tost"||r==="rol_ambos";
+  $("fincaSet").hidden = !!r && !prod;
+  $("tostSet").hidden = !!r && !tost;
+  ["finca"].forEach(function(id){ $(id).required = prod; });
+  ["tostaduria","tost_dir","compra"].forEach(function(id){ $(id).required = tost; });
+  $("altitud").required = prod;
+  $("altReq").hidden = !prod;
+  $("altHint").textContent = prod ? "Metros sobre el nivel del mar." : "Opcional para tostadores: la altitud de la finca de donde viene el café, si la sabe.";
+  $("s4title").textContent = r==="rol_prod" ? "La finca" : r==="rol_tost" ? "La tostaduría" : "La finca o la tostaduría";
+  $("mapLegend").textContent = r==="rol_tost" ? "Ubicación de la tostaduría en el mapa" : r==="rol_prod" ? "Ubicación de la finca en el mapa" : "Ubicación en el mapa";
+  $("tostadoFields").hidden = venta()==="venta_v";
+}
+
+function validateStep(i){
+  var ok=true, first=null;
+  steps[i].querySelectorAll(".field").forEach(function(f){ f.classList.remove("invalid"); });
+  // radio groups
+  steps[i].querySelectorAll("[data-group]").forEach(function(g){
+    if(!visible(g)) return;
+    if(!g.querySelector("input:checked")){ ok=false; g.classList.add("invalid"); first=first||g.querySelector("input"); }
+  });
+  steps[i].querySelectorAll("input:not([type=radio]),select,textarea").forEach(function(el){
+    if(!visible(el)) return;
+    var bad = !el.checkValidity();
+    if(el.id==="lat"||el.id==="lng"){ bad = !coordOk(el.id); }
+    if(el.type==="text" && el.required && !el.value.trim()) bad=true;
+    if(bad){ ok=false; var f=el.closest(".field"); if(f) f.classList.add("invalid"); first=first||el; }
+  });
+  if(i===steps.length-1){
+    var autOk = ["aut1","aut2","aut3","aut4"].every(function(id){ return $(id).checked; });
+    $("autErr").style.display = autOk? "none":"block";
+  }
+  if(!ok && first){ first.focus({preventScroll:true}); first.scrollIntoView({behavior:"smooth",block:"center"}); }
+  return ok;
+}
+function coordOk(id){
+  var v=$(id).value.trim(); if(!v) return true;
+  var n=parseFloat(v.replace(",", ".")); if(isNaN(n)) return false;
+  return id==="lat" ? (n>=17.4&&n<=20.0) : (n>=-72.1&&n<=-68.2);
+}
+
+function go(i,init){
+  steps[cur].hidden = true; cur = i; steps[cur].hidden = false;
+  maxReached = Math.max(maxReached, cur);
+  Array.prototype.forEach.call(stepper.children, function(b,k){
+    if(k===cur) b.setAttribute("aria-current","step"); else b.removeAttribute("aria-current");
+    b.classList.toggle("done", k<maxReached && k!==cur); b.disabled = k>maxReached;
+  });
+  $("bar").style.width = ((cur+1)/steps.length*100)+"%";
+  $("prevBtn").style.visibility = cur===0 ? "hidden":"visible";
+  $("nextBtn").textContent = cur===steps.length-1 ? "Preparar envío" : "Siguiente";
+  if(!init){ var sb=stepper.children[cur]; stepper.scrollLeft = sb.offsetLeft - stepper.clientWidth/2 + sb.clientWidth/2; }
+  if(cur===3 && map) setTimeout(function(){ map.invalidateSize(); },60);
+  var top = $("registro").getBoundingClientRect().top + window.scrollY - 10;
+  if(window.scrollY > top) window.scrollTo({top:top,behavior:"smooth"});
+  save();
+}
+$("nextBtn").addEventListener("click", function(){
+  applyRules();
+  if(!validateStep(cur)) return;
+  if(cur < steps.length-1) go(cur+1); else buildSend();
+});
+$("prevBtn").addEventListener("click", function(){ if(cur>0) go(cur-1); });
+
+/* ---------- Conditional UI ---------- */
+document.querySelectorAll('input[name=rol],input[name=venta]').forEach(function(r){ r.addEventListener("change", function(){ applyRules(); update(); }); });
+$("vendeQuintal").addEventListener("change", function(){ $("lotes").hidden=!this.checked; $("addLot").hidden=!this.checked || !$("lote2").hidden; });
+$("addLot").addEventListener("click", function(){ $("lote2").hidden=false; this.hidden=true; });
+$("historia").addEventListener("input", function(){ $("histCount").textContent=this.value.length; });
+
+/* ---------- Map ---------- */
+var map=null, marker=null;
+function setPin(lat,lng,fromMap){
+  $("lat").value = lat.toFixed(6); $("lng").value = lng.toFixed(6);
+  if(map){
+    var ll=[lat,lng];
+    if(!marker){ marker=L.marker(ll,{draggable:true,icon:L.divIcon({className:"",html:'<div class="pin"></div>',iconSize:[22,22],iconAnchor:[4,26]})}).addTo(map);
+      marker.on("dragend",function(){ var p=marker.getLatLng(); setPin(p.lat,p.lng,true); }); }
+    else marker.setLatLng(ll);
+    if(!fromMap) map.setView(ll, Math.max(map.getZoom(),14));
+  }
+  syncMapLinks(); update();
+}
+function syncMapLinks(){
+  var la=$("lat").value.trim(), ln=$("lng").value.trim(), has = la && ln && coordOk("lat") && coordOk("lng");
+  $("checkMap").hidden=!has; $("clearPin").hidden=!has;
+  if(has) $("checkMap").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(la+","+ln);
+}
+try{
+  if(window.L){
+    map = L.map("map",{scrollWheelZoom:false}).setView([18.85,-70.4],8);
+    var tl = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
+    var loaded=false; tl.on("tileload",function(){ loaded=true; $("mapFail").hidden=true; $("map").hidden=false; });
+    setTimeout(function(){ if(!loaded){ $("map").hidden=true; $("mapFail").hidden=false; } }, 6000);
+    map.on("click",function(e){ setPin(e.latlng.lat,e.latlng.lng,true); });
+  } else { throw 0; }
+}catch(e){ $("map").hidden=true; $("mapFail").hidden=false; map=null; }
+
+["lat","lng"].forEach(function(id){ $(id).addEventListener("change",function(){
+  var la=parseFloat($("lat").value.replace(",", ".")), ln=parseFloat($("lng").value.replace(",", "."));
+  if(!isNaN(la)&&!isNaN(ln)&&coordOk("lat")&&coordOk("lng")) setPin(la,ln,false); else syncMapLinks();
+});});
+function parseGmaps(s){
+  var m = s.match(/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/) || s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || s.match(/[?&](?:q|query|ll|destination)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/) || s.match(/^\s*(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)\s*$/);
+  return m ? [parseFloat(m[1]),parseFloat(m[2])] : null;
+}
+$("gmaps").addEventListener("input",function(){
+  var v=this.value.trim(), h=$("gmapsHint"); if(!v){ h.textContent="Si el enlace trae las coordenadas, las llenamos solas."; return; }
+  var c=parseGmaps(v);
+  if(c){ setPin(c[0],c[1],false); h.textContent="Listo, tomamos las coordenadas del enlace."; }
+  else if(/goo\.gl|maps\.app/.test(v)){ h.textContent="Guardamos el enlace. Los enlaces cortos no traen las coordenadas: si puede, marque también el pin en el mapa."; }
+  else h.textContent="No encontramos coordenadas en ese enlace. Guardamos el enlace tal como está.";
+});
+$("clearPin").addEventListener("click",function(){ $("lat").value=""; $("lng").value=""; if(marker){ map.removeLayer(marker); marker=null; } syncMapLinks(); update(); });
+$("geoBtn").addEventListener("click",function(){
+  var b=this; if(!navigator.geolocation){ b.textContent="Su navegador no comparte la ubicación"; return; }
+  b.disabled=true; b.textContent="Buscando su ubicación…";
+  navigator.geolocation.getCurrentPosition(function(p){ setPin(p.coords.latitude,p.coords.longitude,false); b.disabled=false; b.textContent="Usar mi ubicación actual"; },
+    function(){ b.disabled=false; b.textContent="No pudimos leer su ubicación. Toque el mapa o escriba las coordenadas."; },{enableHighAccuracy:true,timeout:15000});
+});
+
+/* ---------- Collect ---------- */
+function val(id){ var e=$(id); return e && visible(e) ? (e.value||"").trim() : ""; }
+function radio(name){ var r=document.querySelector('input[name="'+name+'"]:checked'); return r && visible(r)? r.value : ""; }
+function checks(name){ return Array.prototype.slice.call(document.querySelectorAll('input[name="'+name+'"]:checked')).filter(visible).map(function(x){return x.value;}); }
+function fmtAlt(v){ var n=parseInt(v,10); return isNaN(n)? "" : n.toLocaleString("en-US")+" msnm"; }
+
+function collect(){
+  var notas=[val("nota1"),val("nota2"),val("nota3")].filter(Boolean);
+  var S=[];
+  S.push(["REGISTRO CAFÉ DOMINICANO · REPROCA",[["Fecha",val("fecha")],["Soy",radio("rol")],["Cómo vende la marca",radio("venta")]]]);
+  S.push(["1. CONTACTO",[["Nombre y apellido (se publica)",val("nombre")],["Empresa, finca o asociación",val("empresa")],["WhatsApp ventas (se publica)",val("whatsapp")],["Teléfono para REPROCA",val("telefono")],["Correo",val("correo")],["Redes o web (se publica)",val("redes")],["Miembro de REPROCA",radio("miembro")],["Provincia",val("provincia")],["Municipio",val("municipio")],["Distrito municipal",val("distrito")],["Sección",val("seccion")],["Paraje o comunidad",val("paraje")]]]);
+  S.push(["2. LA MARCA Y EL CAFÉ",[["Marca",val("marca")],["Región o zona de origen",val("region")],["Denominación de origen",val("do")],["Altitud",fmtAlt(val("altitud"))],["Cosecha",val("cosecha")],["Proceso",val("proceso")],["Variedad",val("variedad")],["Nivel de tueste",val("tueste")],["Presentación",checks("presentacion").join(", ")],["Tamaños",val("tamanos")],["Registro sanitario",val("registro_san")],["Notas de cata",notas.join(", ")],["Puntaje SCA",val("sca")],["Quién dio el puntaje y cuándo",val("sca_quien")],["Certificaciones",val("certs")],["Dónde entrega o envía",val("entrega")]]]);
+  S.push(["3. LA FINCA",[["Nombre de la finca",val("finca")],["Tamaño sembrado (tareas)",val("tareas")],["Años cultivando café",val("anios")],["Meses de cosecha",checks("meses").join(", ")],["Sombra y otros cultivos",val("sombra")],["Personas o familias que trabajan",val("personas")],["Recibe visitas",radio("visitas")]]]);
+  S.push(["3. LA TOSTADURÍA",[["Nombre de la tostaduría",val("tostaduria")],["Dirección o comunidad",val("tost_dir")],["Año en que comenzó",val("tost_anio")],["Compra el café a",val("compra")],["Capacidad (lb/mes)",val("capacidad")],["Tuesta para otras marcas",radio("maquila")],["Cafetería o punto de venta",val("cafeteria")]]]);
+  var la=val("lat"), ln=val("lng");
+  S.push(["UBICACIÓN",[["Latitud",la],["Longitud",ln],["Google Maps",(la&&ln)?"https://www.google.com/maps/search/?api=1&query="+la+","+ln:""],["Enlace enviado",val("gmaps")],["Autoriza mostrarla en el mapa",$("aut5").checked?"Sí":"No"]]]);
+  S.push(["HISTORIA",[["",val("historia")]]]);
+  S.push(["4. FOTOS Y VIDEOS QUE ENVIARÁ",[["Listas",checks("fotos").join("; ")]]]);
+  if($("vendeQuintal").checked){
+    [1,2].forEach(function(n){ if($("lote"+n).hidden) return;
+      var rows=LOTE_FIELDS.map(function(f){ return [f[1], val("l"+n+"_"+f[0])]; }); rows.push(["Envía muestra",radio("l"+n+"_muestra")]);
+      S.push(["5. CAFÉ POR QUINTAL · LOTE "+n,rows]); });
+  }
+  S.push(["6. AUTORIZACIÓN",[["Datos verdaderos y comprobables",$("aut1").checked?"Sí":"No"],["Autoriza publicar datos, fotos y videos",$("aut2").checked?"Sí":"No"],["Tiene permiso de las personas en fotos y videos",$("aut3").checked?"Sí":"No"],["Sabe cómo pedir corrección o retiro",$("aut4").checked?"Sí":"No"],["Firma",val("firma")]]]);
+  return S;
+}
+function toText(S){
+  var out=[];
+  S.forEach(function(sec){
+    var rows=sec[1].filter(function(r){return r[1];}); if(!rows.length) return;
+    out.push("*"+sec[0]+"*");
+    rows.forEach(function(r){ out.push(r[0] ? r[0]+": "+r[1] : r[1]); });
+    out.push("");
+  });
+  return out.join("\n").trim();
+}
+function flat(){
+  var notas=[val("nota1"),val("nota2"),val("nota3")].filter(Boolean), la=val("lat"), ln=val("lng");
+  function yn(id){ return $(id).checked?"Sí":"No"; }
+  function lote(n){ if(!$("vendeQuintal").checked||$("lote"+n).hidden) return "";
+    var r=LOTE_FIELDS.map(function(f){ var v=val("l"+n+"_"+f[0]); return v? f[1]+": "+v : ""; }).filter(Boolean);
+    var m=radio("l"+n+"_muestra"); if(m) r.push("Envía muestra: "+m); return r.join(" | "); }
+  return {
+    "_web":$("_web").value,
+    "Fecha":val("fecha"),"Soy":radio("rol"),"Cómo vende":radio("venta"),
+    "Nombre y apellido":val("nombre"),"Empresa, finca o asociación":val("empresa"),"WhatsApp ventas":val("whatsapp"),"Teléfono para REPROCA":val("telefono"),"Correo":val("correo"),"Redes o web":val("redes"),"Miembro de REPROCA":radio("miembro"),
+    "Provincia":val("provincia"),"Municipio":val("municipio"),"Distrito municipal":val("distrito"),"Sección":val("seccion"),"Paraje o comunidad":val("paraje"),
+    "Marca":val("marca"),"Región de origen":val("region"),"Denominación de origen":val("do"),"Altitud (msnm)":val("altitud"),"Cosecha":val("cosecha"),"Proceso":val("proceso"),"Variedad":val("variedad"),"Nivel de tueste":val("tueste"),"Presentación":checks("presentacion").join(", "),"Tamaños":val("tamanos"),"Registro sanitario":val("registro_san"),"Notas de cata":notas.join(", "),"Puntaje SCA":val("sca"),"Quién dio el puntaje y cuándo":val("sca_quien"),"Certificaciones":val("certs"),"Dónde entrega":val("entrega"),
+    "Finca":val("finca"),"Tamaño (tareas)":val("tareas"),"Años cultivando":val("anios"),"Meses de cosecha":checks("meses").join(", "),"Sombra y otros cultivos":val("sombra"),"Personas que trabajan":val("personas"),"Recibe visitas":radio("visitas"),
+    "Tostaduría":val("tostaduria"),"Dirección tostaduría":val("tost_dir"),"Año de inicio tostaduría":val("tost_anio"),"Compra el café a":val("compra"),"Capacidad (lb/mes)":val("capacidad"),"Tuesta para otras marcas":radio("maquila"),"Cafetería o punto de venta":val("cafeteria"),
+    "Latitud":la,"Longitud":ln,"Enlace Google Maps":(la&&ln)?"https://www.google.com/maps/search/?api=1&query="+la+","+ln:val("gmaps"),"Mostrar en el mapa":yn("aut5"),
+    "Historia":val("historia"),"Fotos y videos listos":checks("fotos").join("; "),"Vende por quintal":yn("vendeQuintal"),"Lote 1":lote(1),"Lote 2":lote(2),
+    "Autorizaciones":["aut1","aut2","aut3","aut4"].every(function(id){return $(id).checked;})?"Las 4 obligatorias marcadas":"Incompletas","Firma":val("firma")
+  };
+}
+var lastSent="";
+function sendToSheet(){
+  var st=$("sheetStatus");
+  if(!SHEETS_URL){ st.hidden=true; return; }
+  var data=flat(), key=JSON.stringify(data);
+  if(key===lastSent){ st.hidden=false; st.textContent="Este registro ya se guardó."; return; }
+  st.hidden=false; st.textContent="Guardando su registro…";
+  try{
+    fetch(SHEETS_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:key})
+      .then(function(){ lastSent=key; st.textContent="Registro guardado. Ahora envíelo también por WhatsApp para mandar las fotos."; })
+      .catch(function(){ st.textContent="No pudimos guardar el registro en línea. Envíelo por WhatsApp y nosotros lo anotamos."; });
+  }catch(e){ st.textContent="No pudimos guardar el registro en línea. Envíelo por WhatsApp y nosotros lo anotamos."; }
+}
+function buildSend(){
+  sendToSheet();
+  var t=toText(collect());
+  $("outText").value=t;
+  $("waLink").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(t);
+  $("sendBox").hidden=false; $("sendBox").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("copyBtn").addEventListener("click",function(){
+  var t=$("outText").value, msg=$("copyMsg");
+  function fallback(){ $("outText").focus(); $("outText").select(); msg.textContent="Texto seleccionado. Cópielo con el menú del teléfono."; }
+  try{ navigator.clipboard.writeText(t).then(function(){ msg.textContent="Copiado."; },fallback); }catch(e){ fallback(); }
+});
+
+/* ---------- Ficha preview ---------- */
+function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+function update(){
+  var f=$("ficha"); f.textContent="";
+  var bag=el("div","bag"); bag.appendChild(el("strong",null,val("marca")||"Nombre de su marca"));
+  if(val("sca")) bag.appendChild(el("span","sca","SCA "+val("sca")));
+  f.appendChild(bag);
+  var b=el("div","body");
+  var place=[val("paraje"),val("municipio"),val("provincia")].filter(Boolean).join(", ");
+  b.appendChild(el("div","origin"+(val("region")||place?"":" empty"), val("region") || place || "Región de origen"));
+  var dl=el("dl");
+  [["Altitud",fmtAlt(val("altitud"))],["Proceso",val("proceso")],["Variedad",val("variedad")],["Tueste",venta()==="venta_v"?"Sin tostar":val("tueste")],["Cosecha",val("cosecha")],["D.O.",(val("do")&&["Ninguna","No sé"].indexOf(val("do"))<0)?val("do"):""],["Finca",val("finca")||val("tostaduria")]].forEach(function(r){
+    if(!r[1]) return; dl.appendChild(el("dt",null,r[0])); dl.appendChild(el("dd",null,r[1]));
+  });
+  if(dl.children.length) b.appendChild(dl); else b.appendChild(el("div","hint","Altitud, proceso y variedad aparecen aquí."));
+  var notas=[val("nota1"),val("nota2"),val("nota3")].filter(Boolean);
+  if(notas.length){ var tg=el("div","tags"); notas.forEach(function(n){ tg.appendChild(el("span",null,n)); }); b.appendChild(tg); }
+  if(val("historia")) b.appendChild(el("p","story",val("historia")));
+  var who=[val("nombre"),val("whatsapp")].filter(Boolean).join(" · ");
+  b.appendChild(el("div","wa", who ? "WhatsApp: "+who : "Botón de WhatsApp de ventas"));
+  f.appendChild(b);
+}
+
+/* ---------- Draft ---------- */
+var saveT=null;
+function save(){
+  clearTimeout(saveT);
+  saveT=setTimeout(function(){
+    var data={_step:cur,_max:maxReached};
+    document.querySelectorAll("#form input,#form select,#form textarea").forEach(function(e){
+      if(!e.id || e.id==="outText" || e.id==="_web") return;
+      data[e.id] = (e.type==="checkbox"||e.type==="radio") ? e.checked : e.value;
+    });
+    data._lote2 = !$("lote2").hidden;
+    try{ localStorage.setItem(STORE, JSON.stringify(data)); $("savedMsg").textContent="Borrador guardado en este teléfono"; }catch(e){}
+  },400);
+}
+function restore(){
+  var data=null; try{ data=JSON.parse(localStorage.getItem(STORE)||"null"); }catch(e){}
+  if(!data) return false;
+  if(data.provincia){ prov.value=data.provincia; fillMunicipios(data.municipio); }
+  Object.keys(data).forEach(function(k){
+    var e=$(k); if(!e || k==="provincia"||k==="municipio") return;
+    if(e.type==="checkbox"||e.type==="radio") e.checked=!!data[k]; else e.value=data[k];
+  });
+  $("lotes").hidden=!$("vendeQuintal").checked;
+  if(data._lote2){ $("lote2").hidden=false; }
+  $("addLot").hidden=!$("vendeQuintal").checked || !$("lote2").hidden;
+  $("histCount").textContent=$("historia").value.length;
+  maxReached=data._max||0;
+  var la=parseFloat($("lat").value), ln=parseFloat($("lng").value);
+  if(!isNaN(la)&&!isNaN(ln)) setPin(la,ln,false);
+  return data._step||0;
+}
+$("form").addEventListener("input", function(){ update(); save(); });
+$("form").addEventListener("change", function(){ update(); save(); });
+$("form").addEventListener("submit", function(e){ e.preventDefault(); });
+
+/* ---------- Hero contour canvas ---------- */
+function contours(){
+  var c=$("contours"), ctx=c.getContext("2d"); if(!ctx) return;
+  var w=c.clientWidth, h=c.clientHeight, d=window.devicePixelRatio||1;
+  c.width=w*d; c.height=h*d; ctx.scale(d,d); ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle="rgba(190,225,200,.22)"; ctx.lineWidth=1;
+  for(var k=0;k<14;k++){
+    ctx.beginPath();
+    for(var x=0;x<=w;x+=8){
+      var y = h*0.95 - k*h*0.055 - Math.sin(x/w*Math.PI*1.1+0.3)*h*0.35*(1-k/22) - Math.sin(x/90+k*.7)*6;
+      if(x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+  }
+}
+contours(); window.addEventListener("resize", contours);
+
+/* ---------- Init ---------- */
+var start = restore();
+if(!$("fecha").value){ var t=new Date(); $("fecha").value = t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"); }
+applyRules(); update();
+steps.forEach(function(s,i){ s.hidden = i!==0; });
+go(Math.min(start||0, steps.length-1), true);
+})();
+</script>
+
+</body>
+</html>
