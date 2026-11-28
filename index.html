@@ -260,7 +260,7 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
             <div class="field"><label for="correo">Correo electrónico</label><input type="email" id="correo" autocomplete="email"><div class="err">Revise el correo, parece incompleto.</div></div>
             <div class="field"><label for="redes">Instagram, Facebook o página web <span class="pub">se publica</span></label><input type="text" id="redes" placeholder="@cafelamontana"></div>
           </div>
-          <fieldset style="margin-top:18px">
+          <fieldset style="margin-top:18px" id="miembroSet">
             <legend>¿Es miembro de REPROCA?</legend>
             <div class="choices">
               <label class="chip"><input type="radio" name="miembro" id="miembro_si" value="Sí"><span>Sí</span></label>
@@ -542,6 +542,8 @@ function applyRules(){
   $("fincaSet").hidden = !!r && !prod;
   $("tostSet").hidden = !!r && !tost;
   $("negSet").hidden = !neg;
+  $("miembroSet").hidden = caf;
+  ["distrito","seccion","paraje"].forEach(function(id){ $(id).closest(".field").hidden = caf; });
   ["neg_nombre","neg_dir","neg_compra"].forEach(function(id){ $(id).required = neg; });
   $("cafHorario").hidden = !caf; $("cafOfrece").hidden = !caf;
   $("negLegend").textContent = caf ? "La cafetería" : "El emprendimiento";
