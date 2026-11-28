@@ -426,6 +426,7 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
         <div class="actions">
           <button type="button" class="btn" id="prevBtn">Atrás</button>
           <span class="saved" id="savedMsg" aria-live="polite"></span>
+          <button type="button" class="btn small" id="resetBtn" style="order:4;margin:0 auto">Borrar todo y empezar de nuevo</button>
           <button type="button" class="btn primary" id="nextBtn">Siguiente</button>
         </div>
       </form>
@@ -772,7 +773,19 @@ function refreshSend(){
   $("waLink").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(t);
 }
 function buildSend(){ refreshSend(); $("sendBox").hidden=false; }
-$("waLink").addEventListener("click",function(){ refreshSend(); sendToSheet(); });
+$("waLink").addEventListener("click",function(){
+  refreshSend(); sendToSheet();
+  /* Ya se envió: el borrador se borra para que la próxima vez el formulario salga limpio. */
+  clearTimeout(saveT); sentDone=true;
+  try{ localStorage.removeItem(STORE); }catch(e){}
+});
+var sentDone=false, resetArmed=false;
+$("resetBtn").addEventListener("click",function(){
+  if(!resetArmed){ resetArmed=true; this.textContent="Toque otra vez para borrar todo"; var b=this; setTimeout(function(){ resetArmed=false; b.textContent="Borrar todo y empezar de nuevo"; },4000); return; }
+  clearTimeout(saveT); sentDone=true;
+  try{ localStorage.removeItem(STORE); }catch(e){}
+  location.reload();
+});
 $("copyBtn").addEventListener("click",function(){
   refreshSend(); var t=$("outText").value, msg=$("copyMsg");
   function fallback(){ $("outText").focus(); $("outText").select(); msg.textContent="No se pudo copiar. Use el botón Abrir WhatsApp."; }
@@ -813,6 +826,7 @@ function save(){
       data[e.id] = (e.type==="checkbox"||e.type==="radio") ? e.checked : e.value;
     });
     data._lote2 = !$("lote2").hidden;
+    if(sentDone) return;
     try{ localStorage.setItem(STORE, JSON.stringify(data)); $("savedMsg").textContent="Borrador guardado en este teléfono"; }catch(e){}
   },400);
 }
