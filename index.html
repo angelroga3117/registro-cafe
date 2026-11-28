@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Registre su marca de café dominicano y publíquela gratis en Café Dominicano de REPROCA. Los compradores le escriben directo a su WhatsApp.">
 <meta property="og:title" content="Registre su café · Café Dominicano">
-<meta property="og:description" content="Productores y tostadores: publique su marca gratis. Los compradores le escriben directo a su WhatsApp.">
+<meta property="og:description" content="Productores, tostadores, emprendedores y cafeterías: publiquen su marca gratis. Los compradores le escriben directo a su WhatsApp.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#173f2a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='10' ry='14' fill='%23b3261e'/%3E%3Cpath d='M16 3c-4 6 4 20 0 26' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
@@ -106,7 +106,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--leaf);outline:2px sol
 .chip input:checked+span{background:var(--leaf);color:var(--leaf-ink);border-color:var(--leaf)}
 .chip input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
 .roles{display:grid;gap:10px}
-@media(min-width:600px){.roles{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:600px){.roles{grid-template-columns:repeat(2,1fr)}}
+.roles>.err{grid-column:1/-1}
+#miembroSet[hidden]+fieldset{margin-top:18px}
 .role{position:relative}
 .role input{position:absolute;opacity:0}
 .role span{display:block;border:1px solid var(--line);border-radius:var(--r);padding:14px;background:var(--bg);cursor:pointer;height:100%}
@@ -227,7 +229,8 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
             <div class="roles field" data-group="rol">
               <label class="role"><input type="radio" name="rol" id="rol_prod" value="Productor de café" required><span><b>Productor</b><small>Siembro y cosecho café</small></span></label>
               <label class="role"><input type="radio" name="rol" id="rol_tost" value="Tostador pequeño o mediano"><span><b>Tostador</b><small>Tuesto y vendo mi marca</small></span></label>
-              <label class="role"><input type="radio" name="rol" id="rol_ambos" value="Productor y tostador"><span><b>Productor y tostador</b><small>Del cafetal a la bolsa</small></span></label>
+              <label class="role"><input type="radio" name="rol" id="rol_emp" value="Emprendedor"><span><b>Emprendedor</b><small>Tengo mi marca de café</small></span></label>
+              <label class="role"><input type="radio" name="rol" id="rol_caf" value="Cafetería"><span><b>Cafetería</b><small>Sirvo y vendo café 100% dominicano</small></span></label>
               <div class="err">Elija una opción.</div>
             </div>
           </fieldset>
@@ -258,7 +261,7 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
             <div class="field"><label for="correo">Correo electrónico</label><input type="email" id="correo" autocomplete="email"><div class="err">Revise el correo, parece incompleto.</div></div>
             <div class="field"><label for="redes">Instagram, Facebook o página web <span class="pub">se publica</span></label><input type="text" id="redes" placeholder="@cafelamontana"></div>
           </div>
-          <fieldset style="margin-top:18px">
+          <fieldset style="margin-top:18px" id="miembroSet">
             <legend>¿Es miembro de REPROCA?</legend>
             <div class="choices">
               <label class="chip"><input type="radio" name="miembro" id="miembro_si" value="Sí"><span>Sí</span></label>
@@ -315,9 +318,9 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
         </section>
 
         <!-- PASO 4 -->
-        <section class="step" data-title="Finca y tostaduría" hidden>
+        <section class="step" data-title="Finca o negocio" hidden>
           <div class="step-head"><div class="eyebrow">Paso 4 de 7</div><h2 id="s4title">La finca o la tostaduría</h2>
-            <p>Llene la parte que le corresponde. Si es productor y tostador, llene las dos.</p></div>
+            <p>Estos datos salen en la ficha de su marca.</p></div>
           <fieldset id="fincaSet">
             <legend>La finca</legend>
             <div class="grid g2">
@@ -341,6 +344,19 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
               <div class="field" style="grid-column:1/-1"><label for="compra">De qué fincas o productores compra el café <span class="req">*</span></label><input type="text" id="compra"><div class="err">Cuéntenos de quién compra el café.</div></div>
               <div class="field"><span class="qlabel">¿Tuesta para otras marcas?</span><div class="choices"><label class="chip"><input type="radio" name="maquila" id="maq_si" value="Sí"><span>Sí</span></label><label class="chip"><input type="radio" name="maquila" id="maq_no" value="No"><span>No</span></label></div></div>
               <div class="field"><label for="cafeteria">¿Tiene cafetería o punto de venta? ¿Dónde?</label><input type="text" id="cafeteria"></div>
+            </div>
+          </fieldset>
+          <fieldset id="negSet">
+            <legend id="negLegend">El negocio</legend>
+            <div class="grid g2">
+              <div class="field"><label for="neg_nombre"><span id="negNameLbl">Nombre del negocio</span> <span class="req">*</span></label><input type="text" id="neg_nombre"><div class="err">Escriba el nombre del negocio.</div></div>
+              <div class="field"><label for="neg_dir"><span id="negDirLbl">Dirección o comunidad</span> <span class="req">*</span></label><input type="text" id="neg_dir"><div class="err">Escriba dónde está el negocio.</div></div>
+              <div class="field" id="negAnioF"><label for="neg_anio">Año en que comenzó</label><input type="number" id="neg_anio" inputmode="numeric" min="1900" max="2030"></div>
+              <div class="field" id="negTuestaF"><label for="neg_tuesta">¿Quién tuesta su café?</label><input type="text" id="neg_tuesta" placeholder="Lo tuesto yo, o el nombre de la tostaduría"></div>
+              <div class="field" id="negCompraF" style="grid-column:1/-1"><label for="neg_compra">De qué fincas, productores o tostadores compra el café <span class="req">*</span></label><input type="text" id="neg_compra"><div class="err">Cuéntenos de quién compra el café.</div></div>
+              <div class="field" id="cafDomF" style="grid-column:1/-1"><span class="qlabel">¿Vende y sirve café 100% dominicano? <span class="req">*</span></span><div class="choices field" data-group="cafdom"><label class="chip"><input type="radio" name="cafdom" id="cafdom_si" value="Sí"><span>Sí</span></label><label class="chip"><input type="radio" name="cafdom" id="cafdom_no" value="No"><span>No</span></label><div class="err">Elija una opción.</div></div></div>
+              <div class="field" id="cafHorario"><label for="neg_horario">Horario de atención</label><input type="text" id="neg_horario" placeholder="Lunes a sábado, 7:00 a. m. a 7:00 p. m."></div>
+              <div class="field" id="cafOfrece"><label for="neg_ofrece">Qué ofrece</label><input type="text" id="neg_ofrece" placeholder="Espresso, colado, café en bolsa, repostería"></div>
             </div>
           </fieldset>
           <fieldset>
@@ -369,13 +385,13 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
         <!-- PASO 5 -->
         <section class="step" data-title="Fotos y videos" hidden>
           <div class="step-head"><div class="eyebrow">Paso 5 de 7</div><h2>Fotos y videos</h2>
-            <p>Las fotos se envían por WhatsApp al <b class="mono">849-392-8866</b>, <b>como documento</b> para que no pierdan calidad. Escriba el nombre de la marca en cada envío. Marque lo que ya tiene listo.</p></div>
+            <p>Las fotos se envían por WhatsApp al <b class="mono">+1 (809)-995-2020</b>, <b>como documento</b> para que no pierdan calidad. Escriba el nombre de la marca en cada envío. Marque lo que ya tiene listo.</p></div>
           <div id="fotos"></div>
           <p class="note">Las fotos deben ser suyas o tener permiso de quien las tomó.</p>
         </section>
 
         <!-- PASO 6 -->
-        <section class="step" data-title="Café verde" hidden>
+        <section class="step" data-title="Café verde" id="stepQuintal" hidden>
           <div class="step-head"><div class="eyebrow">Paso 6 de 7 · opcional</div><h2>Café por quintal para tostadores</h2>
             <p>Llénelo solo si vende café verde por quintal. Sale en la sección “Para tostadores”, sin precio.</p></div>
           <label class="check"><input type="checkbox" id="vendeQuintal"><span>Sí, vendo café verde por quintal</span></label>
@@ -391,7 +407,7 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
             <label class="check field"><input type="checkbox" id="aut1" required><span>Los datos que envío son verdaderos y puedo demostrar los puntajes y las certificaciones. <span class="req">*</span></span></label>
             <label class="check field"><input type="checkbox" id="aut2" required><span>Autorizo a REPROCA a publicar estos datos, mis fotos y mis videos en la página y las redes de Café Dominicano. <span class="req">*</span></span></label>
             <label class="check field"><input type="checkbox" id="aut3" required><span>Tengo permiso de las personas que aparecen en las fotos y los videos y, si hay menores, de sus padres o tutores. <span class="req">*</span></span></label>
-            <label class="check field"><input type="checkbox" id="aut4" required><span>Sé que puedo pedir que corrijan o retiren mi información escribiendo al 849-392-8866. <span class="req">*</span></span></label>
+            <label class="check field"><input type="checkbox" id="aut4" required><span>Sé que puedo pedir que corrijan o retiren mi información escribiendo al +1 (809)-995-2020. <span class="req">*</span></span></label>
             <label class="check field"><input type="checkbox" id="aut5"><span>Autorizo a mostrar la ubicación de mi finca o tostaduría en el mapa (opcional).</span></label>
             <p class="err" id="autErr" style="display:none">Marque los cuatro puntos obligatorios para poder enviar.</p>
           </fieldset>
@@ -401,7 +417,7 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
           <div id="sendBox" hidden style="margin-top:22px;display:grid;gap:12px">
             <h3 class="sub">Su registro está listo</h3>
             <p class="note" id="sheetStatus" hidden aria-live="polite"></p>
-            <p style="margin:0">Toque <b>Abrir WhatsApp</b> para mandar el registro al <b class="mono">849-392-8866</b>. Si WhatsApp no abre, copie el texto y péguelo en un mensaje a ese número.</p>
+            <p style="margin:0">Toque <b>Abrir WhatsApp</b> para mandar el registro al <b class="mono">+1 (809)-995-2020</b>. Si WhatsApp no abre, copie el texto y péguelo en un mensaje a ese número.</p>
             <div class="mapbar">
               <a class="btn primary" id="waLink" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
               <button type="button" class="btn" id="copyBtn">Copiar el texto</button>
@@ -429,13 +445,13 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
   </div>
 </main>
 
-<footer><div class="wrap">Café Dominicano · REPROCA · Para corregir o retirar su información escriba al <span class="mono">849-392-8866</span>.</div></footer>
+<footer><div class="wrap">Café Dominicano · REPROCA · Para corregir o retirar su información escriba al <span class="mono">+1 (809)-995-2020</span>.</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 (function(){
 "use strict";
-var WA_NUMBER = "18493928866";
+var WA_NUMBER = "18099952020";
 /* Pegue aquí la URL de la aplicación web de Google Apps Script (termina en /exec). Vacío = solo WhatsApp. */
 var SHEETS_URL = "";
 var STORE = "reproca-registro-v1";
@@ -480,7 +496,7 @@ var REGIONES = ["Barahona","Polo, Barahona","Sierra de Bahoruco","Neyba","Sierra
 var MESES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
 var FOTOS = [
  ["f_bolsa","1 foto de la bolsa","De frente, vertical, con fondo liso y buena luz, sin cortar los bordes.",true],
- ["f_cafe","3 fotos del café","Preferiblemente verticales, con la bolsa al centro: en la mesa, con una taza o en la finca.",true],
+ ["f_cafe","Fotos del café","Preferiblemente verticales, con la bolsa al centro: en la mesa, con una taza o en la finca.",true],
  ["f_finca","3 a 6 fotos de la finca o la tostaduría","Plantas, cosecha, secado, tueste o paisaje.",false],
  ["f_equipo","1 foto del productor, tostador o equipo","",false],
  ["f_video","1 o 2 videos de hasta 1 minuto","Un recorrido o un saludo contando su historia.",false],
@@ -519,21 +535,44 @@ var cur = 0, maxReached = 0;
 var stepper = $("stepper");
 steps.forEach(function(s,i){ var b=document.createElement("button"); b.type="button"; b.textContent=(i+1)+". "+s.dataset.title; b.addEventListener("click",function(){ if(i<=maxReached) go(i); }); stepper.appendChild(b); });
 
+function skipped(i){ return steps[i].id==="stepQuintal" && role()==="rol_caf"; }
+function active(){ var a=[]; steps.forEach(function(s,i){ if(!skipped(i)) a.push(i); }); return a; }
+function quintalOn(){ return $("vendeQuintal").checked && role()!=="rol_caf"; }
+function renumber(){
+  var a=active();
+  steps.forEach(function(s,i){
+    var n=a.indexOf(i), b=stepper.children[i];
+    b.hidden = n<0; if(n<0) return;
+    b.textContent=(n+1)+". "+s.dataset.title;
+    var e=s.querySelector(".eyebrow"); e.textContent=e.textContent.replace(/^Paso \d+ de \d+/, "Paso "+(n+1)+" de "+a.length);
+  });
+}
 function visible(el){ var h=el.closest("[hidden]"); while(h && h.classList.contains("step")) h=h.parentElement && h.parentElement.closest("[hidden]"); return !h; }
 function role(){ var r=document.querySelector('input[name=rol]:checked'); return r? r.id : ""; }
 function venta(){ var r=document.querySelector('input[name=venta]:checked'); return r? r.id : ""; }
 
 function applyRules(){
-  var r=role(), prod = r==="rol_prod"||r==="rol_ambos", tost = r==="rol_tost"||r==="rol_ambos";
+  var r=role(), prod = r==="rol_prod", tost = r==="rol_tost", neg = r==="rol_emp"||r==="rol_caf", caf = r==="rol_caf";
   $("fincaSet").hidden = !!r && !prod;
   $("tostSet").hidden = !!r && !tost;
+  $("negSet").hidden = !neg;
+  if(stepper.children.length) renumber();
+  $("miembroSet").hidden = caf;
+  ["distrito","seccion","paraje"].forEach(function(id){ $(id).closest(".field").hidden = caf; });
+  ["neg_nombre","neg_dir"].forEach(function(id){ $(id).required = neg; });
+  $("neg_compra").required = neg && !caf;
+  $("negAnioF").hidden = caf; $("negTuestaF").hidden = caf; $("negCompraF").hidden = caf; $("cafDomF").hidden = !caf;
+  $("negDirLbl").textContent = caf ? "Dirección" : "Dirección o comunidad";
+  $("cafHorario").hidden = !caf; $("cafOfrece").hidden = !caf;
+  $("negLegend").textContent = caf ? "La cafetería" : "El emprendimiento";
+  $("negNameLbl").textContent = caf ? "Nombre de la cafetería" : "Nombre del emprendimiento";
   ["finca"].forEach(function(id){ $(id).required = prod; });
   ["tostaduria","tost_dir","compra"].forEach(function(id){ $(id).required = tost; });
   $("altitud").required = prod;
   $("altReq").hidden = !prod;
-  $("altHint").textContent = prod ? "Metros sobre el nivel del mar." : "Opcional para tostadores: la altitud de la finca de donde viene el café, si la sabe.";
-  $("s4title").textContent = r==="rol_prod" ? "La finca" : r==="rol_tost" ? "La tostaduría" : "La finca o la tostaduría";
-  $("mapLegend").textContent = r==="rol_tost" ? "Ubicación de la tostaduría en el mapa" : r==="rol_prod" ? "Ubicación de la finca en el mapa" : "Ubicación en el mapa";
+  $("altHint").textContent = prod ? "Metros sobre el nivel del mar." : "Opcional: la altitud de la finca de donde viene el café, si la sabe.";
+  $("s4title").textContent = r==="rol_prod" ? "La finca" : r==="rol_tost" ? "La tostaduría" : r==="rol_emp" ? "El emprendimiento" : caf ? "La cafetería" : "La finca o la tostaduría";
+  $("mapLegend").textContent = r==="rol_tost" ? "Ubicación de la tostaduría en el mapa" : r==="rol_prod" ? "Ubicación de la finca en el mapa" : r==="rol_emp" ? "Ubicación del emprendimiento en el mapa" : caf ? "Ubicación de la cafetería en el mapa" : "Ubicación en el mapa";
   $("tostadoFields").hidden = venta()==="venta_v";
 }
 
@@ -566,13 +605,15 @@ function coordOk(id){
 }
 
 function go(i,init){
+  renumber();
+  while(skipped(i) && i<steps.length-1) i++;
   steps[cur].hidden = true; cur = i; steps[cur].hidden = false;
   maxReached = Math.max(maxReached, cur);
   Array.prototype.forEach.call(stepper.children, function(b,k){
     if(k===cur) b.setAttribute("aria-current","step"); else b.removeAttribute("aria-current");
     b.classList.toggle("done", k<maxReached && k!==cur); b.disabled = k>maxReached;
   });
-  $("bar").style.width = ((cur+1)/steps.length*100)+"%";
+  var act=active(); $("bar").style.width = ((act.indexOf(cur)+1)/act.length*100)+"%";
   $("prevBtn").style.visibility = cur===0 ? "hidden":"visible";
   $("nextBtn").textContent = cur===steps.length-1 ? "Preparar envío" : "Siguiente";
   if(!init){ var sb=stepper.children[cur]; stepper.scrollLeft = sb.offsetLeft - stepper.clientWidth/2 + sb.clientWidth/2; }
@@ -584,9 +625,9 @@ function go(i,init){
 $("nextBtn").addEventListener("click", function(){
   applyRules();
   if(!validateStep(cur)) return;
-  if(cur < steps.length-1) go(cur+1); else buildSend();
+  if(cur < steps.length-1){ var n=cur+1; while(skipped(n)) n++; go(n); } else buildSend();
 });
-$("prevBtn").addEventListener("click", function(){ if(cur>0) go(cur-1); });
+$("prevBtn").addEventListener("click", function(){ if(cur>0){ var n=cur-1; while(n>0 && skipped(n)) n--; go(n); } });
 
 /* ---------- Conditional UI ---------- */
 document.querySelectorAll('input[name=rol],input[name=venta]').forEach(function(r){ r.addEventListener("change", function(){ applyRules(); update(); }); });
@@ -659,11 +700,12 @@ function collect(){
   S.push(["2. LA MARCA Y EL CAFÉ",[["Marca",val("marca")],["Región o zona de origen",val("region")],["Denominación de origen",val("do")],["Altitud",fmtAlt(val("altitud"))],["Cosecha",val("cosecha")],["Proceso",val("proceso")],["Variedad",val("variedad")],["Nivel de tueste",val("tueste")],["Presentación",checks("presentacion").join(", ")],["Tamaños",val("tamanos")],["Registro sanitario",val("registro_san")],["Notas de cata",notas.join(", ")],["Puntaje SCA",val("sca")],["Quién dio el puntaje y cuándo",val("sca_quien")],["Certificaciones",val("certs")],["Dónde entrega o envía",val("entrega")]]]);
   S.push(["3. LA FINCA",[["Nombre de la finca",val("finca")],["Tamaño sembrado (tareas)",val("tareas")],["Años cultivando café",val("anios")],["Meses de cosecha",checks("meses").join(", ")],["Sombra y otros cultivos",val("sombra")],["Personas o familias que trabajan",val("personas")],["Recibe visitas",radio("visitas")]]]);
   S.push(["3. LA TOSTADURÍA",[["Nombre de la tostaduría",val("tostaduria")],["Dirección o comunidad",val("tost_dir")],["Año en que comenzó",val("tost_anio")],["Compra el café a",val("compra")],["Capacidad (lb/mes)",val("capacidad")],["Tuesta para otras marcas",radio("maquila")],["Cafetería o punto de venta",val("cafeteria")]]]);
+  S.push([role()==="rol_caf"?"3. LA CAFETERÍA":"3. EL EMPRENDIMIENTO",[["Nombre",val("neg_nombre")],[role()==="rol_caf"?"Dirección":"Dirección o comunidad",val("neg_dir")],["Año en que comenzó",val("neg_anio")],["Compra el café a",val("neg_compra")],["Quién tuesta el café",val("neg_tuesta")],["Vende y sirve café 100% dominicano",radio("cafdom")],["Horario",val("neg_horario")],["Qué ofrece",val("neg_ofrece")]]]);
   var la=val("lat"), ln=val("lng");
   S.push(["UBICACIÓN",[["Latitud",la],["Longitud",ln],["Google Maps",(la&&ln)?"https://www.google.com/maps/search/?api=1&query="+la+","+ln:""],["Enlace enviado",val("gmaps")],["Autoriza mostrarla en el mapa",$("aut5").checked?"Sí":"No"]]]);
   S.push(["HISTORIA",[["",val("historia")]]]);
   S.push(["4. FOTOS Y VIDEOS QUE ENVIARÁ",[["Listas",checks("fotos").join("; ")]]]);
-  if($("vendeQuintal").checked){
+  if(quintalOn()){
     [1,2].forEach(function(n){ if($("lote"+n).hidden) return;
       var rows=LOTE_FIELDS.map(function(f){ return [f[1], val("l"+n+"_"+f[0])]; }); rows.push(["Envía muestra",radio("l"+n+"_muestra")]);
       S.push(["5. CAFÉ POR QUINTAL · LOTE "+n,rows]); });
@@ -684,7 +726,7 @@ function toText(S){
 function flat(){
   var notas=[val("nota1"),val("nota2"),val("nota3")].filter(Boolean), la=val("lat"), ln=val("lng");
   function yn(id){ return $(id).checked?"Sí":"No"; }
-  function lote(n){ if(!$("vendeQuintal").checked||$("lote"+n).hidden) return "";
+  function lote(n){ if(!quintalOn()||$("lote"+n).hidden) return "";
     var r=LOTE_FIELDS.map(function(f){ var v=val("l"+n+"_"+f[0]); return v? f[1]+": "+v : ""; }).filter(Boolean);
     var m=radio("l"+n+"_muestra"); if(m) r.push("Envía muestra: "+m); return r.join(" | "); }
   return {
@@ -695,8 +737,9 @@ function flat(){
     "Marca":val("marca"),"Región de origen":val("region"),"Denominación de origen":val("do"),"Altitud (msnm)":val("altitud"),"Cosecha":val("cosecha"),"Proceso":val("proceso"),"Variedad":val("variedad"),"Nivel de tueste":val("tueste"),"Presentación":checks("presentacion").join(", "),"Tamaños":val("tamanos"),"Registro sanitario":val("registro_san"),"Notas de cata":notas.join(", "),"Puntaje SCA":val("sca"),"Quién dio el puntaje y cuándo":val("sca_quien"),"Certificaciones":val("certs"),"Dónde entrega":val("entrega"),
     "Finca":val("finca"),"Tamaño (tareas)":val("tareas"),"Años cultivando":val("anios"),"Meses de cosecha":checks("meses").join(", "),"Sombra y otros cultivos":val("sombra"),"Personas que trabajan":val("personas"),"Recibe visitas":radio("visitas"),
     "Tostaduría":val("tostaduria"),"Dirección tostaduría":val("tost_dir"),"Año de inicio tostaduría":val("tost_anio"),"Compra el café a":val("compra"),"Capacidad (lb/mes)":val("capacidad"),"Tuesta para otras marcas":radio("maquila"),"Cafetería o punto de venta":val("cafeteria"),
+    "Negocio (emprendimiento o cafetería)":val("neg_nombre"),"Dirección negocio":val("neg_dir"),"Año de inicio negocio":val("neg_anio"),"Compra el café a (negocio)":val("neg_compra"),"Quién tuesta el café":val("neg_tuesta"),"Vende y sirve café 100% dominicano":radio("cafdom"),"Horario cafetería":val("neg_horario"),"Qué ofrece la cafetería":val("neg_ofrece"),
     "Latitud":la,"Longitud":ln,"Enlace Google Maps":(la&&ln)?"https://www.google.com/maps/search/?api=1&query="+la+","+ln:val("gmaps"),"Mostrar en el mapa":yn("aut5"),
-    "Historia":val("historia"),"Fotos y videos listos":checks("fotos").join("; "),"Vende por quintal":yn("vendeQuintal"),"Lote 1":lote(1),"Lote 2":lote(2),
+    "Historia":val("historia"),"Fotos y videos listos":checks("fotos").join("; "),"Vende por quintal":quintalOn()?"Sí":"No","Lote 1":lote(1),"Lote 2":lote(2),
     "Autorizaciones":["aut1","aut2","aut3","aut4"].every(function(id){return $(id).checked;})?"Las 4 obligatorias marcadas":"Incompletas","Firma":val("firma")
   };
 }
@@ -737,7 +780,7 @@ function update(){
   var place=[val("paraje"),val("municipio"),val("provincia")].filter(Boolean).join(", ");
   b.appendChild(el("div","origin"+(val("region")||place?"":" empty"), val("region") || place || "Región de origen"));
   var dl=el("dl");
-  [["Altitud",fmtAlt(val("altitud"))],["Proceso",val("proceso")],["Variedad",val("variedad")],["Tueste",venta()==="venta_v"?"Sin tostar":val("tueste")],["Cosecha",val("cosecha")],["D.O.",(val("do")&&["Ninguna","No sé"].indexOf(val("do"))<0)?val("do"):""],["Finca",val("finca")||val("tostaduria")]].forEach(function(r){
+  [["Altitud",fmtAlt(val("altitud"))],["Proceso",val("proceso")],["Variedad",val("variedad")],["Tueste",venta()==="venta_v"?"Sin tostar":val("tueste")],["Cosecha",val("cosecha")],["D.O.",(val("do")&&["Ninguna","No sé"].indexOf(val("do"))<0)?val("do"):""],[role()==="rol_caf"?"Cafetería":"Finca",val("finca")||val("tostaduria")||val("neg_nombre")]].forEach(function(r){
     if(!r[1]) return; dl.appendChild(el("dt",null,r[0])); dl.appendChild(el("dd",null,r[1]));
   });
   if(dl.children.length) b.appendChild(dl); else b.appendChild(el("div","hint","Altitud, proceso y variedad aparecen aquí."));
