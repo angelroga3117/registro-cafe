@@ -106,7 +106,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--leaf);outline:2px sol
 .chip input:checked+span{background:var(--leaf);color:var(--leaf-ink);border-color:var(--leaf)}
 .chip input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
 .roles{display:grid;gap:10px}
-@media(min-width:600px){.roles{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:600px){.roles{grid-template-columns:repeat(2,1fr)}}
 .roles>.err{grid-column:1/-1}
 .role{position:relative}
 .role input{position:absolute;opacity:0}
@@ -228,7 +228,6 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
             <div class="roles field" data-group="rol">
               <label class="role"><input type="radio" name="rol" id="rol_prod" value="Productor de café" required><span><b>Productor</b><small>Siembro y cosecho café</small></span></label>
               <label class="role"><input type="radio" name="rol" id="rol_tost" value="Tostador pequeño o mediano"><span><b>Tostador</b><small>Tuesto y vendo mi marca</small></span></label>
-              <label class="role"><input type="radio" name="rol" id="rol_ambos" value="Productor y tostador"><span><b>Productor y tostador</b><small>Del cafetal a la bolsa</small></span></label>
               <label class="role"><input type="radio" name="rol" id="rol_emp" value="Emprendedor"><span><b>Emprendedor</b><small>Tengo mi marca de café</small></span></label>
               <label class="role"><input type="radio" name="rol" id="rol_caf" value="Cafetería"><span><b>Cafetería</b><small>Sirvo y vendo café 100% dominicano</small></span></label>
               <div class="err">Elija una opción.</div>
@@ -320,7 +319,7 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
         <!-- PASO 4 -->
         <section class="step" data-title="Finca o negocio" hidden>
           <div class="step-head"><div class="eyebrow">Paso 4 de 7</div><h2 id="s4title">La finca o la tostaduría</h2>
-            <p>Llene la parte que le corresponde. Si es productor y tostador, llene las dos.</p></div>
+            <p>Estos datos salen en la ficha de su marca.</p></div>
           <fieldset id="fincaSet">
             <legend>La finca</legend>
             <div class="grid g2">
@@ -539,7 +538,7 @@ function role(){ var r=document.querySelector('input[name=rol]:checked'); return
 function venta(){ var r=document.querySelector('input[name=venta]:checked'); return r? r.id : ""; }
 
 function applyRules(){
-  var r=role(), prod = r==="rol_prod"||r==="rol_ambos", tost = r==="rol_tost"||r==="rol_ambos", neg = r==="rol_emp"||r==="rol_caf", caf = r==="rol_caf";
+  var r=role(), prod = r==="rol_prod", tost = r==="rol_tost", neg = r==="rol_emp"||r==="rol_caf", caf = r==="rol_caf";
   $("fincaSet").hidden = !!r && !prod;
   $("tostSet").hidden = !!r && !tost;
   $("negSet").hidden = !neg;
