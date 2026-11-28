@@ -385,7 +385,7 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
         <!-- PASO 5 -->
         <section class="step" data-title="Fotos y videos" hidden>
           <div class="step-head"><div class="eyebrow">Paso 5 de 7</div><h2>Fotos y videos</h2>
-            <p>Las fotos se envían por WhatsApp al <b class="mono">849-392-8866</b>, <b>como documento</b> para que no pierdan calidad. Escriba el nombre de la marca en cada envío. Marque lo que ya tiene listo.</p></div>
+            <p>Las fotos se envían por WhatsApp al <b class="mono">+1 (809)-995-2020</b>, <b>como documento</b> para que no pierdan calidad. Escriba el nombre de la marca en cada envío. Marque lo que ya tiene listo.</p></div>
           <div id="fotos"></div>
           <p class="note">Las fotos deben ser suyas o tener permiso de quien las tomó.</p>
         </section>
@@ -407,7 +407,7 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
             <label class="check field"><input type="checkbox" id="aut1" required><span>Los datos que envío son verdaderos y puedo demostrar los puntajes y las certificaciones. <span class="req">*</span></span></label>
             <label class="check field"><input type="checkbox" id="aut2" required><span>Autorizo a REPROCA a publicar estos datos, mis fotos y mis videos en la página y las redes de Café Dominicano. <span class="req">*</span></span></label>
             <label class="check field"><input type="checkbox" id="aut3" required><span>Tengo permiso de las personas que aparecen en las fotos y los videos y, si hay menores, de sus padres o tutores. <span class="req">*</span></span></label>
-            <label class="check field"><input type="checkbox" id="aut4" required><span>Sé que puedo pedir que corrijan o retiren mi información escribiendo al 849-392-8866. <span class="req">*</span></span></label>
+            <label class="check field"><input type="checkbox" id="aut4" required><span>Sé que puedo pedir que corrijan o retiren mi información escribiendo al +1 (809)-995-2020. <span class="req">*</span></span></label>
             <label class="check field"><input type="checkbox" id="aut5"><span>Autorizo a mostrar la ubicación de mi finca o tostaduría en el mapa (opcional).</span></label>
             <p class="err" id="autErr" style="display:none">Marque los cuatro puntos obligatorios para poder enviar.</p>
           </fieldset>
@@ -417,7 +417,7 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
           <div id="sendBox" hidden style="margin-top:22px;display:grid;gap:12px">
             <h3 class="sub">Su registro está listo</h3>
             <p class="note" id="sheetStatus" hidden aria-live="polite"></p>
-            <p style="margin:0">Toque <b>Abrir WhatsApp</b> para mandar el registro al <b class="mono">849-392-8866</b>. Si WhatsApp no abre, copie el texto y péguelo en un mensaje a ese número.</p>
+            <p style="margin:0">Toque <b>Abrir WhatsApp</b> para mandar el registro al <b class="mono">+1 (809)-995-2020</b>. Si WhatsApp no abre, copie el texto y péguelo en un mensaje a ese número.</p>
             <div class="mapbar">
               <a class="btn primary" id="waLink" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
               <button type="button" class="btn" id="copyBtn">Copiar el texto</button>
@@ -445,13 +445,13 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
   </div>
 </main>
 
-<footer><div class="wrap">Café Dominicano · REPROCA · Para corregir o retirar su información escriba al <span class="mono">849-392-8866</span>.</div></footer>
+<footer><div class="wrap">Café Dominicano · REPROCA · Para corregir o retirar su información escriba al <span class="mono">+1 (809)-995-2020</span>.</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 (function(){
 "use strict";
-var WA_NUMBER = "18493928866";
+var WA_NUMBER = "18099952020";
 /* Pegue aquí la URL de la aplicación web de Google Apps Script (termina en /exec). Vacío = solo WhatsApp. */
 var SHEETS_URL = "";
 var STORE = "reproca-registro-v1";
@@ -496,7 +496,7 @@ var REGIONES = ["Barahona","Polo, Barahona","Sierra de Bahoruco","Neyba","Sierra
 var MESES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
 var FOTOS = [
  ["f_bolsa","1 foto de la bolsa","De frente, vertical, con fondo liso y buena luz, sin cortar los bordes.",true],
- ["f_cafe","3 fotos del café","Preferiblemente verticales, con la bolsa al centro: en la mesa, con una taza o en la finca.",true],
+ ["f_cafe","Fotos del café","Preferiblemente verticales, con la bolsa al centro: en la mesa, con una taza o en la finca.",true],
  ["f_finca","3 a 6 fotos de la finca o la tostaduría","Plantas, cosecha, secado, tueste o paisaje.",false],
  ["f_equipo","1 foto del productor, tostador o equipo","",false],
  ["f_video","1 o 2 videos de hasta 1 minuto","Un recorrido o un saludo contando su historia.",false],
