@@ -609,7 +609,9 @@ function go(i,init){
   });
   var act=active(); $("bar").style.width = ((act.indexOf(cur)+1)/act.length*100)+"%";
   $("prevBtn").style.visibility = cur===0 ? "hidden":"visible";
-  $("nextBtn").textContent = cur===steps.length-1 ? "Preparar envío" : "Siguiente";
+  var last = cur===steps.length-1;
+  $("nextBtn").textContent = "Siguiente"; $("nextBtn").hidden = last;
+  if(last){ refreshSend(); $("sendBox").hidden=false; }
   if(!init){ var sb=stepper.children[cur]; stepper.scrollLeft = sb.offsetLeft - stepper.clientWidth/2 + sb.clientWidth/2; }
   if(cur===3 && map) setTimeout(function(){ map.invalidateSize(); },60);
   var top = $("registro").getBoundingClientRect().top + window.scrollY - 10;
@@ -763,15 +765,16 @@ function sendToSheet(){
       .catch(function(){ st.textContent="No pudimos guardar el registro en línea. Envíelo por WhatsApp y nosotros lo anotamos."; });
   }catch(e){ st.textContent="No pudimos guardar el registro en línea. Envíelo por WhatsApp y nosotros lo anotamos."; }
 }
-function buildSend(){
-  sendToSheet();
+/* El último paso muestra directo los botones; el texto se actualiza mientras se llena. */
+function refreshSend(){
   var t=toText(collect());
   $("outText").value=t;
   $("waLink").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(t);
-  $("sendBox").hidden=false; $("sendBox").scrollIntoView({behavior:"smooth",block:"start"});
 }
+function buildSend(){ refreshSend(); $("sendBox").hidden=false; }
+$("waLink").addEventListener("click",function(){ refreshSend(); sendToSheet(); });
 $("copyBtn").addEventListener("click",function(){
-  var t=$("outText").value, msg=$("copyMsg");
+  refreshSend(); var t=$("outText").value, msg=$("copyMsg");
   function fallback(){ $("outText").focus(); $("outText").select(); msg.textContent="No se pudo copiar. Use el botón Abrir WhatsApp."; }
   try{ navigator.clipboard.writeText(t).then(function(){ msg.textContent="Copiado."; },fallback); }catch(e){ fallback(); }
 });
@@ -830,7 +833,7 @@ function restore(){
   if(!isNaN(la)&&!isNaN(ln)) setPin(la,ln,false);
   return data._step||0;
 }
-$("form").addEventListener("input", function(){ update(); save(); });
+$("form").addEventListener("input", function(){ update(); save(); if(cur===steps.length-1) refreshSend(); });
 $("form").addEventListener("change", function(){ update(); save(); });
 $("form").addEventListener("submit", function(e){ e.preventDefault(); });
 
