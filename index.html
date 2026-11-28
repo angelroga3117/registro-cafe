@@ -325,11 +325,7 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
             <legend>La finca</legend>
             <div class="grid g2">
               <div class="field"><label for="finca">Nombre de la finca <span class="req">*</span></label><input type="text" id="finca"><div class="err">Escriba el nombre de la finca.</div></div>
-              <div class="field"><label for="tareas">Tamaño sembrado de café, en tareas</label><input type="number" id="tareas" inputmode="decimal" min="0" step="any"></div>
-              <div class="field"><label for="anios">Años cultivando café</label><input type="number" id="anios" inputmode="numeric" min="0" max="150"></div>
               <div class="field"><label for="sombra">Tipo de sombra y otros cultivos</label><input type="text" id="sombra" placeholder="Guama, guineo, aguacate"></div>
-              <div class="field"><label for="personas">Personas o familias que trabajan en la finca</label><input type="text" id="personas"></div>
-              <div class="field"><span class="qlabel">¿Recibe visitas?</span><div class="choices"><label class="chip"><input type="radio" name="visitas" id="vis_si" value="Sí"><span>Sí</span></label><label class="chip"><input type="radio" name="visitas" id="vis_no" value="No"><span>No</span></label></div></div>
             </div>
             <div class="field" style="margin-top:14px"><span class="qlabel">Meses de cosecha</span>
               <div class="choices" id="meses"></div></div>
@@ -423,9 +419,7 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
               <button type="button" class="btn" id="copyBtn">Copiar el texto</button>
               <span class="saved" id="copyMsg" aria-live="polite"></span>
             </div>
-            <label for="outText" class="hint">Texto del registro</label>
-            <textarea id="outText" readonly></textarea>
-            <p class="note">Después de enviar el texto, mande por el mismo chat las fotos y los videos como documento.</p>
+            <textarea id="outText" readonly aria-hidden="true" tabindex="-1" style="position:absolute;left:-9999px;width:1px;height:1px"></textarea>
           </div>
         </section>
 
@@ -622,10 +616,23 @@ function go(i,init){
   if(window.scrollY > top) window.scrollTo({top:top,behavior:"smooth"});
   save();
 }
+/* Si algo falla, no se pierde nada: se avisa y se vuelve un paso atrás con los datos guardados. */
+function recover(){
+  try{
+    var back = Math.max(0, cur-1); while(back>0 && skipped(back)) back--;
+    steps.forEach(function(s,k){ s.hidden = k!==back; }); cur = back;
+    go(back);
+    setTimeout(function(){ $("savedMsg").textContent = "Hubo un problema. Volvimos un paso atrás y sus datos siguen aquí."; },600);
+  }catch(e){}
+}
+var recovering=false;
+window.addEventListener("error", function(){ if(recovering) return; recovering=true; recover(); setTimeout(function(){ recovering=false; },500); });
 $("nextBtn").addEventListener("click", function(){
-  applyRules();
-  if(!validateStep(cur)) return;
-  if(cur < steps.length-1){ var n=cur+1; while(skipped(n)) n++; go(n); } else buildSend();
+  try{
+    applyRules();
+    if(cur===1 && !validateStep(cur)) return; // solo el paso 2 (Contacto) es obligatorio para avanzar
+    if(cur < steps.length-1){ var n=cur+1; while(skipped(n)) n++; go(n); } else buildSend();
+  }catch(e){ recover(); }
 });
 $("prevBtn").addEventListener("click", function(){ if(cur>0){ var n=cur-1; while(n>0 && skipped(n)) n--; go(n); } });
 
@@ -698,7 +705,7 @@ function collect(){
   S.push(["REGISTRO CAFÉ DOMINICANO · REPROCA",[["Fecha",val("fecha")],["Soy",radio("rol")],["Cómo vende la marca",radio("venta")]]]);
   S.push(["1. CONTACTO",[["Nombre y apellido (se publica)",val("nombre")],["Empresa, finca o asociación",val("empresa")],["WhatsApp ventas (se publica)",val("whatsapp")],["Teléfono para REPROCA",val("telefono")],["Correo",val("correo")],["Redes o web (se publica)",val("redes")],["Miembro de REPROCA",radio("miembro")],["Provincia",val("provincia")],["Municipio",val("municipio")],["Distrito municipal",val("distrito")],["Sección",val("seccion")],["Paraje o comunidad",val("paraje")]]]);
   S.push(["2. LA MARCA Y EL CAFÉ",[["Marca",val("marca")],["Región o zona de origen",val("region")],["Denominación de origen",val("do")],["Altitud",fmtAlt(val("altitud"))],["Cosecha",val("cosecha")],["Proceso",val("proceso")],["Variedad",val("variedad")],["Nivel de tueste",val("tueste")],["Presentación",checks("presentacion").join(", ")],["Tamaños",val("tamanos")],["Registro sanitario",val("registro_san")],["Notas de cata",notas.join(", ")],["Puntaje SCA",val("sca")],["Quién dio el puntaje y cuándo",val("sca_quien")],["Certificaciones",val("certs")],["Dónde entrega o envía",val("entrega")]]]);
-  S.push(["3. LA FINCA",[["Nombre de la finca",val("finca")],["Tamaño sembrado (tareas)",val("tareas")],["Años cultivando café",val("anios")],["Meses de cosecha",checks("meses").join(", ")],["Sombra y otros cultivos",val("sombra")],["Personas o familias que trabajan",val("personas")],["Recibe visitas",radio("visitas")]]]);
+  S.push(["3. LA FINCA",[["Nombre de la finca",val("finca")],["Meses de cosecha",checks("meses").join(", ")],["Sombra y otros cultivos",val("sombra")]]]);
   S.push(["3. LA TOSTADURÍA",[["Nombre de la tostaduría",val("tostaduria")],["Dirección o comunidad",val("tost_dir")],["Año en que comenzó",val("tost_anio")],["Compra el café a",val("compra")],["Capacidad (lb/mes)",val("capacidad")],["Tuesta para otras marcas",radio("maquila")],["Cafetería o punto de venta",val("cafeteria")]]]);
   S.push([role()==="rol_caf"?"3. LA CAFETERÍA":"3. EL EMPRENDIMIENTO",[["Nombre",val("neg_nombre")],[role()==="rol_caf"?"Dirección":"Dirección o comunidad",val("neg_dir")],["Año en que comenzó",val("neg_anio")],["Compra el café a",val("neg_compra")],["Quién tuesta el café",val("neg_tuesta")],["Vende y sirve café 100% dominicano",radio("cafdom")],["Horario",val("neg_horario")],["Qué ofrece",val("neg_ofrece")]]]);
   var la=val("lat"), ln=val("lng");
@@ -735,7 +742,7 @@ function flat(){
     "Nombre y apellido":val("nombre"),"Empresa, finca o asociación":val("empresa"),"WhatsApp ventas":val("whatsapp"),"Teléfono para REPROCA":val("telefono"),"Correo":val("correo"),"Redes o web":val("redes"),"Miembro de REPROCA":radio("miembro"),
     "Provincia":val("provincia"),"Municipio":val("municipio"),"Distrito municipal":val("distrito"),"Sección":val("seccion"),"Paraje o comunidad":val("paraje"),
     "Marca":val("marca"),"Región de origen":val("region"),"Denominación de origen":val("do"),"Altitud (msnm)":val("altitud"),"Cosecha":val("cosecha"),"Proceso":val("proceso"),"Variedad":val("variedad"),"Nivel de tueste":val("tueste"),"Presentación":checks("presentacion").join(", "),"Tamaños":val("tamanos"),"Registro sanitario":val("registro_san"),"Notas de cata":notas.join(", "),"Puntaje SCA":val("sca"),"Quién dio el puntaje y cuándo":val("sca_quien"),"Certificaciones":val("certs"),"Dónde entrega":val("entrega"),
-    "Finca":val("finca"),"Tamaño (tareas)":val("tareas"),"Años cultivando":val("anios"),"Meses de cosecha":checks("meses").join(", "),"Sombra y otros cultivos":val("sombra"),"Personas que trabajan":val("personas"),"Recibe visitas":radio("visitas"),
+    "Finca":val("finca"),"Meses de cosecha":checks("meses").join(", "),"Sombra y otros cultivos":val("sombra"),
     "Tostaduría":val("tostaduria"),"Dirección tostaduría":val("tost_dir"),"Año de inicio tostaduría":val("tost_anio"),"Compra el café a":val("compra"),"Capacidad (lb/mes)":val("capacidad"),"Tuesta para otras marcas":radio("maquila"),"Cafetería o punto de venta":val("cafeteria"),
     "Negocio (emprendimiento o cafetería)":val("neg_nombre"),"Dirección negocio":val("neg_dir"),"Año de inicio negocio":val("neg_anio"),"Compra el café a (negocio)":val("neg_compra"),"Quién tuesta el café":val("neg_tuesta"),"Vende y sirve café 100% dominicano":radio("cafdom"),"Horario cafetería":val("neg_horario"),"Qué ofrece la cafetería":val("neg_ofrece"),
     "Latitud":la,"Longitud":ln,"Enlace Google Maps":(la&&ln)?"https://www.google.com/maps/search/?api=1&query="+la+","+ln:val("gmaps"),"Mostrar en el mapa":yn("aut5"),
@@ -765,7 +772,7 @@ function buildSend(){
 }
 $("copyBtn").addEventListener("click",function(){
   var t=$("outText").value, msg=$("copyMsg");
-  function fallback(){ $("outText").focus(); $("outText").select(); msg.textContent="Texto seleccionado. Cópielo con el menú del teléfono."; }
+  function fallback(){ $("outText").focus(); $("outText").select(); msg.textContent="No se pudo copiar. Use el botón Abrir WhatsApp."; }
   try{ navigator.clipboard.writeText(t).then(function(){ msg.textContent="Copiado."; },fallback); }catch(e){ fallback(); }
 });
 
