@@ -620,10 +620,23 @@ function go(i,init){
   if(window.scrollY > top) window.scrollTo({top:top,behavior:"smooth"});
   save();
 }
+/* Si algo falla, no se pierde nada: se avisa y se vuelve un paso atrás con los datos guardados. */
+function recover(){
+  try{
+    var back = Math.max(0, cur-1); while(back>0 && skipped(back)) back--;
+    steps.forEach(function(s,k){ s.hidden = k!==back; }); cur = back;
+    go(back);
+    setTimeout(function(){ $("savedMsg").textContent = "Hubo un problema. Volvimos un paso atrás y sus datos siguen aquí."; },600);
+  }catch(e){}
+}
+var recovering=false;
+window.addEventListener("error", function(){ if(recovering) return; recovering=true; recover(); setTimeout(function(){ recovering=false; },500); });
 $("nextBtn").addEventListener("click", function(){
-  applyRules();
-  if(cur===1 && !validateStep(cur)) return; // solo el paso 2 (Contacto) es obligatorio para avanzar
-  if(cur < steps.length-1){ var n=cur+1; while(skipped(n)) n++; go(n); } else buildSend();
+  try{
+    applyRules();
+    if(cur===1 && !validateStep(cur)) return; // solo el paso 2 (Contacto) es obligatorio para avanzar
+    if(cur < steps.length-1){ var n=cur+1; while(skipped(n)) n++; go(n); } else buildSend();
+  }catch(e){ recover(); }
 });
 $("prevBtn").addEventListener("click", function(){ if(cur>0){ var n=cur-1; while(n>0 && skipped(n)) n--; go(n); } });
 
