@@ -350,10 +350,11 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
             <legend id="negLegend">El negocio</legend>
             <div class="grid g2">
               <div class="field"><label for="neg_nombre"><span id="negNameLbl">Nombre del negocio</span> <span class="req">*</span></label><input type="text" id="neg_nombre"><div class="err">Escriba el nombre del negocio.</div></div>
-              <div class="field"><label for="neg_dir">Dirección o comunidad <span class="req">*</span></label><input type="text" id="neg_dir"><div class="err">Escriba dónde está el negocio.</div></div>
-              <div class="field"><label for="neg_anio">Año en que comenzó</label><input type="number" id="neg_anio" inputmode="numeric" min="1900" max="2030"></div>
-              <div class="field"><label for="neg_tuesta">¿Quién tuesta su café?</label><input type="text" id="neg_tuesta" placeholder="Lo tuesto yo, o el nombre de la tostaduría"></div>
-              <div class="field" style="grid-column:1/-1"><label for="neg_compra">De qué fincas, productores o tostadores compra el café <span class="req">*</span></label><input type="text" id="neg_compra"><div class="err">Cuéntenos de quién compra el café.</div></div>
+              <div class="field"><label for="neg_dir"><span id="negDirLbl">Dirección o comunidad</span> <span class="req">*</span></label><input type="text" id="neg_dir"><div class="err">Escriba dónde está el negocio.</div></div>
+              <div class="field" id="negAnioF"><label for="neg_anio">Año en que comenzó</label><input type="number" id="neg_anio" inputmode="numeric" min="1900" max="2030"></div>
+              <div class="field" id="negTuestaF"><label for="neg_tuesta">¿Quién tuesta su café?</label><input type="text" id="neg_tuesta" placeholder="Lo tuesto yo, o el nombre de la tostaduría"></div>
+              <div class="field" id="negCompraF" style="grid-column:1/-1"><label for="neg_compra">De qué fincas, productores o tostadores compra el café <span class="req">*</span></label><input type="text" id="neg_compra"><div class="err">Cuéntenos de quién compra el café.</div></div>
+              <div class="field" id="cafDomF" style="grid-column:1/-1"><span class="qlabel">¿Vende y sirve café 100% dominicano? <span class="req">*</span></span><div class="choices field" data-group="cafdom"><label class="chip"><input type="radio" name="cafdom" id="cafdom_si" value="Sí"><span>Sí</span></label><label class="chip"><input type="radio" name="cafdom" id="cafdom_no" value="No"><span>No</span></label><div class="err">Elija una opción.</div></div></div>
               <div class="field" id="cafHorario"><label for="neg_horario">Horario de atención</label><input type="text" id="neg_horario" placeholder="Lunes a sábado, 7:00 a. m. a 7:00 p. m."></div>
               <div class="field" id="cafOfrece"><label for="neg_ofrece">Qué ofrece</label><input type="text" id="neg_ofrece" placeholder="Espresso, colado, café en bolsa, repostería"></div>
             </div>
@@ -558,7 +559,10 @@ function applyRules(){
   if(stepper.children.length) renumber();
   $("miembroSet").hidden = caf;
   ["distrito","seccion","paraje"].forEach(function(id){ $(id).closest(".field").hidden = caf; });
-  ["neg_nombre","neg_dir","neg_compra"].forEach(function(id){ $(id).required = neg; });
+  ["neg_nombre","neg_dir"].forEach(function(id){ $(id).required = neg; });
+  $("neg_compra").required = neg && !caf;
+  $("negAnioF").hidden = caf; $("negTuestaF").hidden = caf; $("negCompraF").hidden = caf; $("cafDomF").hidden = !caf;
+  $("negDirLbl").textContent = caf ? "Dirección" : "Dirección o comunidad";
   $("cafHorario").hidden = !caf; $("cafOfrece").hidden = !caf;
   $("negLegend").textContent = caf ? "La cafetería" : "El emprendimiento";
   $("negNameLbl").textContent = caf ? "Nombre de la cafetería" : "Nombre del emprendimiento";
@@ -696,7 +700,7 @@ function collect(){
   S.push(["2. LA MARCA Y EL CAFÉ",[["Marca",val("marca")],["Región o zona de origen",val("region")],["Denominación de origen",val("do")],["Altitud",fmtAlt(val("altitud"))],["Cosecha",val("cosecha")],["Proceso",val("proceso")],["Variedad",val("variedad")],["Nivel de tueste",val("tueste")],["Presentación",checks("presentacion").join(", ")],["Tamaños",val("tamanos")],["Registro sanitario",val("registro_san")],["Notas de cata",notas.join(", ")],["Puntaje SCA",val("sca")],["Quién dio el puntaje y cuándo",val("sca_quien")],["Certificaciones",val("certs")],["Dónde entrega o envía",val("entrega")]]]);
   S.push(["3. LA FINCA",[["Nombre de la finca",val("finca")],["Tamaño sembrado (tareas)",val("tareas")],["Años cultivando café",val("anios")],["Meses de cosecha",checks("meses").join(", ")],["Sombra y otros cultivos",val("sombra")],["Personas o familias que trabajan",val("personas")],["Recibe visitas",radio("visitas")]]]);
   S.push(["3. LA TOSTADURÍA",[["Nombre de la tostaduría",val("tostaduria")],["Dirección o comunidad",val("tost_dir")],["Año en que comenzó",val("tost_anio")],["Compra el café a",val("compra")],["Capacidad (lb/mes)",val("capacidad")],["Tuesta para otras marcas",radio("maquila")],["Cafetería o punto de venta",val("cafeteria")]]]);
-  S.push([role()==="rol_caf"?"3. LA CAFETERÍA":"3. EL EMPRENDIMIENTO",[["Nombre",val("neg_nombre")],["Dirección o comunidad",val("neg_dir")],["Año en que comenzó",val("neg_anio")],["Compra el café a",val("neg_compra")],["Quién tuesta el café",val("neg_tuesta")],["Horario",val("neg_horario")],["Qué ofrece",val("neg_ofrece")]]]);
+  S.push([role()==="rol_caf"?"3. LA CAFETERÍA":"3. EL EMPRENDIMIENTO",[["Nombre",val("neg_nombre")],["Dirección o comunidad",val("neg_dir")],["Año en que comenzó",val("neg_anio")],["Compra el café a",val("neg_compra")],["Quién tuesta el café",val("neg_tuesta")],["Vende y sirve café 100% dominicano",radio("cafdom")],["Horario",val("neg_horario")],["Qué ofrece",val("neg_ofrece")]]]);
   var la=val("lat"), ln=val("lng");
   S.push(["UBICACIÓN",[["Latitud",la],["Longitud",ln],["Google Maps",(la&&ln)?"https://www.google.com/maps/search/?api=1&query="+la+","+ln:""],["Enlace enviado",val("gmaps")],["Autoriza mostrarla en el mapa",$("aut5").checked?"Sí":"No"]]]);
   S.push(["HISTORIA",[["",val("historia")]]]);
@@ -733,7 +737,7 @@ function flat(){
     "Marca":val("marca"),"Región de origen":val("region"),"Denominación de origen":val("do"),"Altitud (msnm)":val("altitud"),"Cosecha":val("cosecha"),"Proceso":val("proceso"),"Variedad":val("variedad"),"Nivel de tueste":val("tueste"),"Presentación":checks("presentacion").join(", "),"Tamaños":val("tamanos"),"Registro sanitario":val("registro_san"),"Notas de cata":notas.join(", "),"Puntaje SCA":val("sca"),"Quién dio el puntaje y cuándo":val("sca_quien"),"Certificaciones":val("certs"),"Dónde entrega":val("entrega"),
     "Finca":val("finca"),"Tamaño (tareas)":val("tareas"),"Años cultivando":val("anios"),"Meses de cosecha":checks("meses").join(", "),"Sombra y otros cultivos":val("sombra"),"Personas que trabajan":val("personas"),"Recibe visitas":radio("visitas"),
     "Tostaduría":val("tostaduria"),"Dirección tostaduría":val("tost_dir"),"Año de inicio tostaduría":val("tost_anio"),"Compra el café a":val("compra"),"Capacidad (lb/mes)":val("capacidad"),"Tuesta para otras marcas":radio("maquila"),"Cafetería o punto de venta":val("cafeteria"),
-    "Negocio (emprendimiento o cafetería)":val("neg_nombre"),"Dirección negocio":val("neg_dir"),"Año de inicio negocio":val("neg_anio"),"Compra el café a (negocio)":val("neg_compra"),"Quién tuesta el café":val("neg_tuesta"),"Horario cafetería":val("neg_horario"),"Qué ofrece la cafetería":val("neg_ofrece"),
+    "Negocio (emprendimiento o cafetería)":val("neg_nombre"),"Dirección negocio":val("neg_dir"),"Año de inicio negocio":val("neg_anio"),"Compra el café a (negocio)":val("neg_compra"),"Quién tuesta el café":val("neg_tuesta"),"Vende y sirve café 100% dominicano":radio("cafdom"),"Horario cafetería":val("neg_horario"),"Qué ofrece la cafetería":val("neg_ofrece"),
     "Latitud":la,"Longitud":ln,"Enlace Google Maps":(la&&ln)?"https://www.google.com/maps/search/?api=1&query="+la+","+ln:val("gmaps"),"Mostrar en el mapa":yn("aut5"),
     "Historia":val("historia"),"Fotos y videos listos":checks("fotos").join("; "),"Vende por quintal":quintalOn()?"Sí":"No","Lote 1":lote(1),"Lote 2":lote(2),
     "Autorizaciones":["aut1","aut2","aut3","aut4"].every(function(id){return $(id).checked;})?"Las 4 obligatorias marcadas":"Incompletas","Firma":val("firma")
